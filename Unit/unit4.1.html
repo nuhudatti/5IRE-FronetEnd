@@ -1,0 +1,1677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Learning Trail - The Ultimate Legacy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.7.0/highlight.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>hljs.highlightAll();</script>
+    <style>
+        :root {
+            --vscode-bg: #1e1e1e;
+            --vscode-sidebar: #333333;
+            --vscode-text: #d4d4d4;
+            --vscode-blue: #569cd6;
+            --vscode-green: #6a9955;
+            --vscode-purple: #c586c0;
+            --vscode-orange: #ce9178;
+            --vscode-yellow: #dcdcaa;
+            --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-success: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        body {
+            background-color: var(--vscode-bg);
+            color: var(--vscode-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        .vscode-header {
+            background: linear-gradient(135deg, #1e1e1e 0%, #2d2d30 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vscode-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 20%, rgba(86, 156, 214, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .code-editor {
+            background-color: #1e1e1e;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin: 1.5rem 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #3c3c3c;
+        }
+        
+        .code-editor:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.6);
+        }
+        
+        .editor-header {
+            background-color: #2d2d2d;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        
+        .editor-title {
+            font-size: 0.9rem;
+            color: #d4d4d4;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+        
+        .editor-buttons {
+            display: flex;
+        }
+        
+        .editor-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        
+        .btn-red { background-color: #ff5f56; }
+        .btn-yellow { background-color: #ffbd2e; }
+        .btn-green { background-color: #27c93f; }
+        
+        .editor-body {
+            padding: 15px;
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+            background: #2a2a2a;
+            border-radius: 0 0 8px 8px;
+            margin-top: -10px;
+        }
+        
+        .explanation-content {
+            padding: 20px;
+        }
+        
+        .explanation.active {
+            max-height: 1000px;
+        }
+        
+        .nav-floating {
+            position: fixed;
+            right: 1rem;
+            bottom: 1rem;
+            background: var(--gradient-primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(102, 126, 234, 0.7);
+            cursor: pointer;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-floating:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(102, 126, 234, 0.9);
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .hljs-comment { color: #6a9955; }
+        .hljs-keyword { color: #c586c0; }
+        .hljs-string { color: #ce9178; }
+        .hljs-function { color: #dcdcaa; }
+        .hljs-number { color: #b5cea8; }
+        .hljs-title { color: #569cd6; }
+        
+        .interactive-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 1px solid #3c3c3c;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .interactive-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gradient-primary);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .interactive-card:hover {
+            transform: translateY(-5px);
+            border-color: #569cd6;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+        
+        .interactive-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .analogy-box {
+            background: rgba(86, 156, 214, 0.1);
+            border-left: 4px solid #569cd6;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .analogy-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 10% 20%, rgba(86, 156, 214, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .tip-box {
+            background: rgba(106, 153, 85, 0.1);
+            border-left: 4px solid #6a9955;
+        }
+        
+        .warning-box {
+            background: rgba(206, 145, 120, 0.1);
+            border-left: 4px solid #ce9178;
+        }
+        
+        .concept-diagram {
+            background: #252526;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            display: flex;
+            justify-content: center;
+            border: 1px solid #3c3c3c;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .concept-diagram::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 70% 30%, rgba(86, 156, 214, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .roadmap-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .roadmap-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--gradient-primary);
+            z-index: 2;
+        }
+        
+        .roadmap-item:after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 23px;
+            width: 2px;
+            height: calc(100% + 20px);
+            background: #0078d4;
+        }
+        
+        .roadmap-item:last-child:after {
+            display: none;
+        }
+        
+        .section-nav {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            background: #1e1e1e;
+            z-index: 100;
+            border-bottom: 1px solid #3c3c3c;
+            scrollbar-width: thin;
+            scrollbar-color: #569cd6 #1e1e1e;
+        }
+        
+        .section-nav::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        .section-nav::-webkit-scrollbar-track {
+            background: #1e1e1e;
+        }
+        
+        .section-nav::-webkit-scrollbar-thumb {
+            background: #569cd6;
+            border-radius: 3px;
+        }
+        
+        .section-nav a {
+            white-space: nowrap;
+            padding: 8px 16px;
+            background: #2d2d2d;
+            border-radius: 20px;
+            color: #d4d4d4;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid transparent;
+        }
+        
+        .section-nav a:hover {
+            background: #3c3c3c;
+            border-color: #569cd6;
+        }
+        
+        .section-nav a.active {
+            background: var(--gradient-primary);
+            color: white;
+            border-color: transparent;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(86, 156, 214, 0.5);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s ease;
+        }
+        
+        .floating-btn {
+            position: fixed; 
+            bottom:30px; 
+            right:30px; 
+            width:80px; 
+            height:80px;
+            background: var(--gradient-primary);
+            border-radius:50%; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center;
+            color:white; 
+            cursor:pointer; 
+            box-shadow:0 20px 40px rgba(0,83,51,0.3);
+            font-weight:700; 
+            animation: float 3s infinite; 
+            z-index:10000; 
+            border:none; 
+            font-size:1.2rem;
+            transition: all 0.3s ease;
+        }
+        
+        .floating-btn:hover {
+            transform:scale(1.1); 
+            animation:none;
+            box-shadow: 0 25px 50px rgba(102, 126, 234, 0.5);
+        }
+        
+        @keyframes float { 
+            0%,100%{transform:translateY(0);}
+            50%{transform:translateY(-10px);} 
+        }
+        
+        .intro-popup { 
+            position:fixed; 
+            bottom:130px; 
+            right:30px; 
+            width:300px; 
+            background:white; 
+            border-radius:16px; 
+            padding:1.5rem; 
+            box-shadow:0 20px 60px rgba(0,0,0,0.3); 
+            z-index:10000; 
+            display:none; 
+            animation:slideUp 0.3s ease; 
+        }
+        
+        @keyframes slideUp { 
+            from{opacity:0; transform:translateY(20px);} 
+            to{opacity:1; transform:translateY(0);} 
+        }
+        
+        .intro-popup h3 { 
+            color:#0f172a; 
+            margin-bottom:0.5rem; 
+        }
+        
+        .intro-popup p { 
+            color:#64748b; 
+            font-size:0.9rem; 
+            margin-bottom:1rem; 
+        }
+        
+        .popup-actions { 
+            display:flex; 
+            gap:10px; 
+            justify-content:flex-end; 
+        }
+        
+        .popup-btn { 
+            padding:8px 16px; 
+            border:none; 
+            border-radius:8px; 
+            cursor:pointer; 
+            font-weight:600; 
+            transition:all 0.3s ease; 
+        }
+        
+        .popup-btn.primary { 
+            background: var(--gradient-primary);
+            color: white;
+        }
+        
+        .popup-btn.secondary { 
+            background:#f1f5f9; 
+            color:#64748b; 
+        }
+        
+        .overlay { 
+            position:fixed; 
+            top:0; 
+            left:0; 
+            right:0; 
+            bottom:0; 
+            background: rgba(0,0,0,0.7); 
+            backdrop-filter:blur(5px); 
+            display:none; 
+            align-items:center; 
+            justify-content:center; 
+            z-index:9999; 
+            padding:20px; 
+        }
+        
+        .overlay iframe { 
+            width:95%; 
+            height:92%; 
+            border:none; 
+            border-radius:20px; 
+            box-shadow:0 30px 80px rgba(0,0,0,0.5); 
+        }
+        
+        .iframe-loader {
+            position: absolute; 
+            top:0; 
+            left:0; 
+            right:0; 
+            bottom:0;
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            flex-direction:column;
+            background: rgba(0,0,0,0.6); 
+            color:#fff; 
+            font-weight:600; 
+            font-size:1rem; 
+            z-index:10001;
+        }
+        
+        .iframe-loader .spinner {
+            width:60px; 
+            height:60px; 
+            border:6px solid rgba(255,255,255,0.2);
+            border-top:6px solid #10b981; 
+            border-radius:50%; 
+            animation: spin 1s linear infinite; 
+            margin-bottom:15px;
+        }
+        
+        @keyframes spin {
+            0%{transform:rotate(0deg);}
+            100%{transform:rotate(360deg);} 
+        }
+
+        .close-btn { 
+            position:absolute; 
+            top:20px; 
+            right:20px; 
+            background:rgba(0,0,0,0.5); 
+            color:white; 
+            border:none; 
+            width:50px; 
+            height:50px; 
+            border-radius:50%; 
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            cursor:pointer; 
+            font-size:1.5rem; 
+            z-index:10002; 
+            transition:all 0.3s ease; 
+        }
+        
+        .close-btn:hover { 
+            background:rgba(0,0,0,0.7); 
+            transform:scale(1.1); 
+        }
+
+        .back-button {
+            background: var(--gradient-primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .back-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+        }
+        
+        .home-button {
+            background: var(--gradient-secondary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(245, 87, 108, 0.3);
+        }
+        
+        .home-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(245, 87, 108, 0.4);
+        }
+
+        .interactive-code {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .run-button {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--gradient-success);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .run-button:hover {
+            transform: scale(1.05);
+        }
+        
+        .output-panel {
+            background: #252526;
+            border-radius: 0 0 8px 8px;
+            padding: 15px;
+            margin-top: -10px;
+            border-top: 1px solid #3c3c3c;
+            display: none;
+        }
+        
+        .output-panel.active {
+            display: block;
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 768px) {
+            .section-nav {
+                padding: 10px 0;
+            }
+            
+            .section-nav a {
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .vscode-header {
+                padding: 1.5rem 1rem;
+            }
+            
+            .nav-floating {
+                bottom: 80px;
+                right: 1rem;
+            }
+            
+            .floating-btn {
+                width: 70px;
+                height: 70px;
+                bottom: 20px;
+                right: 20px;
+            }
+            
+            .intro-popup {
+                width: 280px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans">
+
+    <!-- Preloader Start -->
+    <div id="preloader" class="fixed inset-0 bg-gray-900 z-50 flex items-center justify-center">
+        <div class="text-center">
+            <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            <p class="text-white text-lg">Loading JavaScript Learning Trail...</p>
+        </div>
+    </div>
+    <!-- Preloader End -->
+
+    <!-- Code Runner Start -->
+    <button class="floating-btn" id="floatingBtn"><i class="fas fa-code"></i></button>
+
+    <div class="intro-popup" id="introPopup">
+        <h3><i class="fas fa-rocket"></i> AI Code Editor</h3>
+        <p>Launch our revolutionary HTML/CSS editor with AI assistant and live preview.</p>
+        <div class="popup-actions">
+            <button class="popup-btn secondary" id="closePopup">Later</button>
+            <button class="popup-btn primary" id="launchEditor">Launch Editor</button>
+        </div>
+    </div>
+
+    <div class="overlay" id="overlay">
+        <div class="iframe-loader" id="iframeLoader">
+            <div class="spinner"></div>
+            Loading editor...
+        </div>
+        <button class="close-btn" id="closeOverlay">×</button>
+        <iframe id="editorFrame" src="" title="AI Code Editor"></iframe>
+    </div>
+    <!-- Code Runner End -->
+
+    <!-- VS Code Inspired Header -->
+    <header class="vscode-header py-8 px-4 md:px-8">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="flex space-x-3 mr-6">
+                        <button class="back-button" onclick="history.back()">
+                            <i class="fas fa-arrow-left"></i> Back
+                        </button>
+                        <!-- <button class="home-button" onclick="window.location.href='index.html'">
+                            <i class="fas fa-home"></i> Home
+                        </button> -->
+                    </div>
+                    <div>
+                        <h1 class="text-3xl md:text-4xl font-bold mb-2 glow-text">JavaScript Learning Trail</h1>
+                        <!-- <p class="text-xl text-blue-300 max-w-3xl">
+                            From Zero to JavaScript Hero - The Ultimate Legacy Resource
+                        </p> -->
+                        <div class="text-sm text-white/80 italic font-medium mt-2">
+                            <p><span id="typed"></span></p>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="mt-4 md:mt-0 flex gap-3">
+                    <button class="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-md transition flex items-center">
+                        <i class="fas fa-play mr-2"></i>Start Learning
+                    </button>
+                    <button class="px-5 py-2 bg-purple-600 hover:bg-purple-700 rounded-md transition flex items-center">
+                        <i class="fas fa-download mr-2"></i>Download PDF
+                    </button>
+                </div> -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Section Navigation -->
+    <div class="section-nav px-4">
+        <a href="#intro" class="active">Intro</a>
+        <a href="#setup">Setup</a>
+        <a href="#variables">Variables</a>
+        <a href="#functions">Functions</a>
+        <a href="#projects">Projects</a>
+        <a href="#quiz-challenge">Quiz</a>
+        <a href="#roadmap">Roadmap</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Introduction Section -->
+        <section id="intro" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4">
+                    1
+                </div>
+                <h2 class="text-2xl font-bold">Introduction to JavaScript</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">What is JavaScript?</h3>
+                    <p class="mb-4">
+                        JavaScript is the language that makes websites interactive. While HTML creates the structure and CSS adds styling, JavaScript brings websites to life.
+                    </p>
+                    
+                    <div class="analogy-box p-4 rounded-md mb-6">
+                        <h4 class="font-semibold text-blue-300 mb-2">Real World Analogy</h4>
+                        <p>
+                            Imagine a restaurant: HTML is the building structure (walls, floors), CSS is the interior design (colors, furniture), and JavaScript is the staff (taking orders, serving food, interacting with customers).
+                        </p>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mb-6">
+                        <div class="bg-gray-800 p-4 rounded-md interactive-card">
+                            <div class="text-blue-400 mb-2">
+                                <i class="fas fa-mobile-alt fa-2x"></i>
+                            </div>
+                            <h4 class="font-semibold">Frontend</h4>
+                            <p class="text-sm mt-2">Interactive websites, web apps</p>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-md interactive-card">
+                            <div class="text-green-400 mb-2">
+                                <i class="fas fa-server fa-2x"></i>
+                            </div>
+                            <h4 class="font-semibold">Backend</h4>
+                            <p class="text-sm mt-2">Servers, APIs with Node.js</p>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-md interactive-card">
+                            <div class="text-yellow-400 mb-2">
+                                <i class="fas fa-mobile fa-2x"></i>
+                            </div>
+                            <h4 class="font-semibold">Mobile Apps</h4>
+                            <p class="text-sm mt-2">React Native, Ionic</p>
+                        </div>
+                        <div class="bg-gray-800 p-4 rounded-md interactive-card">
+                            <div class="text-purple-400 mb-2">
+                                <i class="fas fa-gamepad fa-2x"></i>
+                            </div>
+                            <h4 class="font-semibold">Games</h4>
+                            <p class="text-sm mt-2">Browser-based games</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Why JavaScript?</h3>
+                    <div class="bg-gray-800 p-6 rounded-md mb-6">
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <div class="text-green-400 mt-1 mr-3">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">The Language of the Web</h4>
+                                    <p class="text-sm">Runs in all browsers, no installation needed</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="text-green-400 mt-1 mr-3">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Full Stack Capability</h4>
+                                    <p class="text-sm">Frontend with frameworks, backend with Node.js</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="text-green-400 mt-1 mr-3">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">Huge Community</h4>
+                                    <p class="text-sm">Largest package ecosystem (npm) with over 1.5 million packages</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <div class="text-green-400 mt-1 mr-3">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold">High Demand</h4>
+                                    <p class="text-sm">#1 most in-demand programming language (2023 StackOverflow survey)</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <div class="bg-gray-800 p-4 rounded-md">
+                        <h4 class="font-semibold mb-3">JavaScript vs Other Languages</h4>
+                        <div class="overflow-x-auto">
+                            <table class="min-w-full">
+                                <thead class="bg-gray-700">
+                                    <tr>
+                                        <th class="py-2 px-4 text-left">Language</th>
+                                        <th class="py-2 px-4 text-left">Best For</th>
+                                        <th class="py-2 px-4 text-left">Learning Curve</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b border-gray-700">
+                                        <td class="py-3 px-4 font-semibold text-blue-300">JavaScript</td>
+                                        <td class="py-3 px-4">Web development, full stack</td>
+                                        <td class="py-3 px-4">Gentle start, deep mastery</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-700">
+                                        <td class="py-3 px-4">Python</td>
+                                        <td class="py-3 px-4">Data science, scripting</td>
+                                        <td class="py-3 px-4">Gentle</td>
+                                    </tr>
+                                    <tr class="border-b border-gray-700">
+                                        <td class="py-3 px-4">Java</td>
+                                        <td class="py-3 px-4">Enterprise applications</td>
+                                        <td class="py-3 px-4">Steep</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4">C++</td>
+                                        <td class="py-3 px-4">System programming, games</td>
+                                        <td class="py-3 px-4">Very steep</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Setup Section -->
+        <section id="setup" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4">
+                    2
+                </div>
+                <h2 class="text-2xl font-bold">Setting Up JavaScript</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Browser Console</h3>
+                    <p class="mb-4">
+                        Every browser has a built-in JavaScript console for quick testing and debugging. This is the fastest way to start learning JavaScript.
+                    </p>
+                    
+                    <div class="tip-box p-4 rounded-md mb-6">
+                        <h4 class="font-semibold text-green-400 mb-2">Quick Start</h4>
+                        <p>
+                            Press <kbd class="px-2 py-1 bg-gray-700 rounded">F12</kbd> in Chrome/Firefox/Edge to open developer tools, then select the "Console" tab.
+                        </p>
+                    </div>
+                    
+                    <div class="code-editor interactive-code">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">console-demo.js</div>
+                            <button class="run-button" onclick="runCode(this)">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-javascript overflow-x-auto">// Your first JavaScript in browser console
+console.log("Hello, World!");
+
+// Simple calculation
+console.log(5 + 3 * 2); // Output: 11
+
+// Working with variables
+let name = "Alice";
+console.log(`Hello, ${name}!`);</code></pre>
+                        </div>
+                        <div class="output-panel" id="output-1">
+                            <h4 class="font-semibold mb-2">Output:</h4>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>Hello, World!</div>
+                                <div>11</div>
+                                <div>Hello, Alice!</div>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <div class="explanation-content">
+                                <h4 class="font-semibold mb-3">Explanation</h4>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><code>console.log()</code> prints output to the console</li>
+                                    <li>JavaScript follows standard math operator precedence</li>
+                                    <li><code>let</code> declares a variable that can be changed</li>
+                                    <li>Template strings (using backticks) allow easy variable insertion</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">VS Code Setup</h3>
+                    <p class="mb-4">
+                        For serious development, Visual Studio Code is the most popular JavaScript editor with powerful features.
+                    </p>
+                    
+                    <div class="mb-6">
+                        <h4 class="font-semibold mb-3">Installation Steps:</h4>
+                        <ol class="list-decimal pl-5 space-y-2">
+                            <li>Download VS Code from <a href="https://code.visualstudio.com" class="text-blue-400 hover:underline">code.visualstudio.com</a></li>
+                            <li>Install Node.js (includes npm) from <a href="https://nodejs.org" class="text-blue-400 hover:underline">nodejs.org</a></li>
+                            <li>Create your project folder and open it in VS Code</li>
+                            <li>Create a file named <code>index.html</code> and a file named <code>script.js</code></li>
+                        </ol>
+                    </div>
+                    
+                    <div class="code-editor">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">index.html</div>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-html overflow-x-auto">&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+    &lt;title&gt;My JS Page&lt;/title&gt;
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;h1&gt;JavaScript Setup&lt;/h1&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div class="code-editor mt-6 interactive-code">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">script.js</div>
+                            <button class="run-button" onclick="runCode(this)">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-javascript overflow-x-auto">// This runs when the page loads
+console.log("JavaScript is working!");
+
+// Change page content dynamically
+document.querySelector('h1').textContent = 'Hello JavaScript!';</code></pre>
+                        </div>
+                        <div class="output-panel" id="output-2">
+                            <h4 class="font-semibold mb-2">Output:</h4>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>JavaScript is working!</div>
+                                <div>Page heading changed to: Hello JavaScript!</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Variables Section -->
+        <section id="variables" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4">
+                    3
+                </div>
+                <h2 class="text-2xl font-bold">Variables & Data Types</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Declaring Variables</h3>
+                    <p class="mb-4">
+                        Variables are containers for storing data values. JavaScript has three ways to declare variables.
+                    </p>
+                    
+                    <div class="analogy-box p-4 rounded-md mb-6">
+                        <h4 class="font-semibold text-blue-300 mb-2">Real World Analogy</h4>
+                        <p>
+                            Variables are like labeled boxes in a warehouse. You put things in them (values) and put labels on them (variable names) so you can find them later.
+                        </p>
+                    </div>
+                    
+                    <div class="code-editor interactive-code">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">variables.js</div>
+                            <button class="run-button" onclick="runCode(this)">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-javascript overflow-x-auto">// 1. var (old way, function-scoped)
+var age = 25;
+
+// 2. let (block-scoped, can be reassigned)
+let score = 100;
+score = 150; // Allowed
+
+// 3. const (block-scoped, cannot be reassigned)
+const PI = 3.14159;
+// PI = 3.14; // Error!</code></pre>
+                        </div>
+                        <div class="output-panel" id="output-3">
+                            <h4 class="font-semibold mb-2">Output:</h4>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>Variable 'age' created with value: 25</div>
+                                <div>Variable 'score' created with value: 100</div>
+                                <div>Variable 'score' updated to: 150</div>
+                                <div>Constant 'PI' created with value: 3.14159</div>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <div class="explanation-content">
+                                <h4 class="font-semibold mb-3">Best Practices</h4>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li>Use <code>const</code> by default - prevents accidental reassignment</li>
+                                    <li>Use <code>let</code> when you need to reassign values</li>
+                                    <li>Avoid <code>var</code> in modern JavaScript (it has scope issues)</li>
+                                    <li>Use meaningful names (e.g., <code>userAge</code> instead of <code>ua</code>)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Data Types</h3>
+                    <p class="mb-4">
+                        JavaScript has dynamic types - the same variable can hold different data types.
+                    </p>
+                    
+                    <div class="concept-diagram mb-6">
+                        <div class="text-center">
+                            <div class="text-blue-400 text-xl mb-2">
+                                <i class="fas fa-project-diagram"></i>
+                            </div>
+                            <h4 class="font-semibold mb-2">JavaScript Data Types</h4>
+                            <p>Primitive Types: String, Number, Boolean, Null, Undefined, Symbol, BigInt</p>
+                            <p class="mt-2">Reference Types: Object, Array, Function</p>
+                        </div>
+                    </div>
+                    
+                    <div class="code-editor interactive-code">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">data-types.js</div>
+                            <button class="run-button" onclick="runCode(this)">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-javascript overflow-x-auto">// String (text)
+const name = "Alice";
+const greeting = `Hello ${name}!`;
+
+// Number (both integer and decimal)
+const age = 30;
+const price = 9.99;
+
+// Boolean (true/false)
+const isStudent = true;
+const isWorking = false;
+
+// Array (list of values)
+const colors = ['red', 'green', 'blue'];
+
+// Object (key-value pairs)
+const person = {
+    name: 'Bob',
+    age: 25,
+    isAdmin: true
+};
+
+// Special values
+let unknown = null;   // Explicitly nothing
+let notDefined;       // undefined (default)</code></pre>
+                        </div>
+                        <div class="output-panel" id="output-4">
+                            <h4 class="font-semibold mb-2">Output:</h4>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>String: Alice</div>
+                                <div>Template String: Hello Alice!</div>
+                                <div>Number (age): 30</div>
+                                <div>Number (price): 9.99</div>
+                                <div>Boolean (isStudent): true</div>
+                                <div>Boolean (isWorking): false</div>
+                                <div>Array: red,green,blue</div>
+                                <div>Object: [object Object]</div>
+                                <div>Null: null</div>
+                                <div>Undefined: undefined</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Functions Section -->
+        <section id="functions" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4">
+                    4
+                </div>
+                <h2 class="text-2xl font-bold">Functions in JavaScript</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Function Basics</h3>
+                    <p class="mb-4">
+                        Functions are reusable blocks of code that perform specific tasks. They are fundamental to JavaScript.
+                    </p>
+                    
+                    <div class="analogy-box p-4 rounded-md mb-6">
+                        <h4 class="font-semibold text-blue-300 mb-2">Real World Analogy</h4>
+                        <p>
+                            Functions are like kitchen appliances. You give them inputs (ingredients), they perform a specific task (cooking), and return an output (dish).
+                        </p>
+                    </div>
+                    
+                    <div class="code-editor interactive-code">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">functions.js</div>
+                            <button class="run-button" onclick="runCode(this)">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-javascript overflow-x-auto">// Function Declaration
+function greet(name) {
+    return `Hello, ${name}!`;
+}
+
+// Function Expression
+const calculateArea = function(width, height) {
+    return width * height;
+};
+
+// Arrow Function (ES6+)
+const multiply = (a, b) => a * b;
+
+// Using the functions
+console.log(greet("Alice")); // Hello, Alice!
+console.log(calculateArea(5, 10)); // 50
+console.log(multiply(4, 7)); // 28</code></pre>
+                        </div>
+                        <div class="output-panel" id="output-5">
+                            <h4 class="font-semibold mb-2">Output:</h4>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>Hello, Alice!</div>
+                                <div>50</div>
+                                <div>28</div>
+                            </div>
+                        </div>
+                        <div class="explanation">
+                            <div class="explanation-content">
+                                <h4 class="font-semibold mb-3">Function Types Explained</h4>
+                                <ul class="list-disc pl-5 space-y-2">
+                                    <li><strong>Function Declaration:</strong> Hoisted (can be called before declaration)</li>
+                                    <li><strong>Function Expression:</strong> Assigned to a variable, not hoisted</li>
+                                    <li><strong>Arrow Function:</strong> Shorter syntax, no own <code>this</code> binding</li>
+                                    <li>Use arrow functions for callbacks and methods where you don't need <code>this</code></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="text-xl font-semibold mb-4">Function Parameters</h3>
+                    <p class="mb-4">
+                        Functions can accept parameters, making them flexible and reusable.
+                    </p>
+                    
+                    <div class="code-editor mb-6 interactive-code">
+                        <div class="editor-header">
+                            <div class="editor-buttons">
+                                <div class="editor-btn btn-red"></div>
+                                <div class="editor-btn btn-yellow"></div>
+                                <div class="editor-btn btn-green"></div>
+                            </div>
+                            <div class="editor-title">parameters.js</div>
+                            <button class="run-button" onclick="runCode(this)">
+                                <i class="fas fa-play"></i> Run
+                            </button>
+                        </div>
+                        <div class="editor-body">
+                            <pre><code class="language-javascript  overflow-x-auto ">// Default parameters
+function createUser(name, role = 'user') {
+    return { name, role };
+}
+
+// Rest parameters (...)
+function sum(...numbers) {
+    return numbers.reduce((total, num) => total + num, 0);
+}
+
+// Destructuring parameters
+function displayPerson({ name, age }) {
+    console.log(`${name} is ${age} years old`);
+}
+
+// Usage
+console.log(createUser("Bob")); // { name: 'Bob', role: 'user' }
+console.log(sum(1, 2, 3, 4)); // 10
+displayPerson({ name: "Alice", age: 30 }); // Alice is 30 years old</code></pre>
+                        </div>
+                        <div class="output-panel" id="output-6">
+                            <h4 class="font-semibold mb-2">Output:</h4>
+                            <div class="bg-black p-3 rounded text-green-400 font-mono text-sm">
+                                <div>{ name: 'Bob', role: 'user' }</div>
+                                <div>10</div>
+                                <div>Alice is 30 years old</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="tip-box p-4 rounded-md">
+                        <h4 class="font-semibold text-green-400 mb-2">Function Best Practices</h4>
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li>Keep functions small and focused (Single Responsibility Principle)</li>
+                            <li>Use descriptive function names (verbs like <code>calculateTotal</code>)</li>
+                            <li>Limit parameters to 3 or fewer when possible</li>
+                            <li>Return consistent data types from your functions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4">
+                    5
+                </div>
+                <h2 class="text-2xl font-bold">Real-World Projects</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="interactive-card bg-gray-800 p-6 rounded-md">
+                    <div class="text-purple-400 text-3xl mb-4">
+                        <i class="fas fa-tasks"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">To-Do List App</h3>
+                    <p class="text-gray-400 mb-4">
+                        Build a task manager with add, edit, delete, and persistence features.
+                    </p>
+                    <ul class="text-sm space-y-1 mb-4">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>DOM Manipulation</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Event Handling</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Local Storage</li>
+                    </ul>
+                    <button class="text-blue-400 hover:text-blue-300 flex items-center">
+                        View Project <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <div class="interactive-card bg-gray-800 p-6 rounded-md">
+                    <div class="text-yellow-400 text-3xl mb-4">
+                        <i class="fas fa-cloud-sun"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">Weather Dashboard</h3>
+                    <p class="text-gray-400 mb-4">
+                        Fetch real-time weather data from an API and display it beautifully.
+                    </p>
+                    <ul class="text-sm space-y-1 mb-4">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>API Integration</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Async/Await</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Dynamic UI Updates</li>
+                    </ul>
+                    <button class="text-blue-400 hover:text-blue-300 flex items-center">
+                        View Project <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+                
+                <div class="interactive-card bg-gray-800 p-6 rounded-md">
+                    <div class="text-red-400 text-3xl mb-4">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold mb-3">E-Commerce Cart</h3>
+                    <p class="text-gray-400 mb-4">
+                        Create a shopping experience with cart functionality.
+                    </p>
+                    <ul class="text-sm space-y-1 mb-4">
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>State Management</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Form Validation</li>
+                        <li><i class="fas fa-check text-green-400 mr-2"></i>Complex UI Interactions</li>
+                    </ul>
+                    <button class="text-blue-400 hover:text-blue-300 flex items-center">
+                        View Project <i class="fas fa-arrow-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Challenge Section -->
+        <section class="py-16 relative overflow-hidden" id="quiz-challenge">
+            <!-- Animated background elements -->
+            <div class="absolute top-0 left-0 w-full h-full z-0 opacity-10">
+                <div class="absolute top-10 left-10 w-20 h-20 bg-blue-500 rounded-full blur-xl animate-pulse"></div>
+                <div class="absolute bottom-20 right-20 w-32 h-32 bg-purple-500 rounded-full blur-xl animate-pulse" style="animation-delay: 1s"></div>
+                <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-yellow-500 rounded-full blur-xl animate-pulse" style="animation-delay: 2s"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto text-center relative z-10">
+                <div class="mb-8">
+                    <!-- Animated icon -->
+                    <div class="relative inline-block mb-6">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur-lg opacity-70 animate-pulse"></div>
+                        <div class="relative bg-gray-800 rounded-full p-6 border-2 border-blue-500/30">
+                            <i class="fas fa-brain text-4xl text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500"></i>
+                        </div>
+                    </div>
+                    
+                    <h2 class="text-4xl font-bold mb-4 glow-text">Ready for a Challenge?</h2>
+                    <p class="text-xl text-gray-300 mb-6 max-w-2xl mx-auto">Test your knowledge and unlock your coding potential with this interactive quiz!</p>
+                    
+                    <!-- Progress indicators -->
+                    <div class="flex flex-wrap justify-center gap-6 mb-8">
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
+                            <i class="fas fa-bolt text-yellow-400 text-2xl mb-2"></i>
+                            <p class="font-semibold">Quick & Fun</p>
+                            <p class="text-sm text-gray-400 mt-1">25 minutes</p>
+                        </div>
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
+                            <i class="fas fa-puzzle-piece text-blue-400 text-2xl mb-2"></i>
+                            <p class="font-semibold">40 Questions</p>
+                            <p class="text-sm text-gray-400 mt-1">Interactive format</p>
+                        </div>
+                        <div class="bg-gray-800/50 backdrop-blur-sm rounded-xl p-4 border border-gray-700/50 hover:border-blue-500/50 transition-all duration-300">
+                            <i class="fas fa-trophy text-green-400 text-2xl mb-2"></i>
+                            <p class="font-semibold">Earn Badges</p>
+                            <p class="text-sm text-gray-400 mt-1">Show your skills</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Main quiz button with amazing effects -->
+                <div class="relative inline-block group">
+                    <!-- Outer glow effect -->
+                    <div class="absolute -inset-4 bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl blur-xl opacity-70 group-hover:opacity-100 transition-all duration-500 animate-pulse"></div>
+                    
+                    <!-- Button with gradient and hover effects -->
+                    <button id="quiz-challenge-btn" class="relative px-10 py-5 rounded-2xl font-bold text-xl flex items-center justify-center overflow-hidden transform transition-all duration-300 group-hover:scale-105 text-white">
+                        <!-- Animated background -->
+                        <div class="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600"></div>
+                        <div class="absolute inset-0 bg-gradient-to-r from-purple-600 to-blue-600 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                        
+                        <!-- Button content -->
+                        <span class="relative z-10 flex items-center">
+                            <i class="fas fa-rocket mr-3 text-white animate-bounce" style="animation-duration: 2s"></i>
+                            Launch Quiz Challenge
+                            <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform duration-300"></i>
+                        </span>
+                        
+                        <!-- Sparkle effects -->
+                        <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-white rounded-full animate-ping"></div>
+                            <div class="absolute top-3/4 right-1/4 w-2 h-2 bg-white rounded-full animate-ping" style="animation-delay: 0.5s"></div>
+                        </div>
+                    </button>
+                </div>
+                
+                <!-- Additional info -->
+                <div class="mt-8 text-gray-400 flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-blue-400 mr-2"></i>
+                    <p>Your progress is automatically saved - pick up where you left off!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps -->
+        <section class="text-center py-12">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                Mastered JavaScript Fundamentals?
+            </h2>
+            
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-10">
+                Continue your journey to become a complete frontend developer with Advanced JavaScript Concepts.
+            </p>
+            
+            <a href="./Unit4.HTML" class="inline-flex items-center justify-center px-8 py-4 rounded-full font-semibold text-lg mx-auto text-white bg-gradient-to-r from-blue-600 to-purple-700 transition-all duration-300 hover:opacity-90 hover:scale-105 shadow-lg">
+                <i class="fas fa-arrow-right mr-3"></i> Continue to Unit 4: Advanced JavaScript
+            </a>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section id="roadmap" class="mb-16">
+            <div class="flex items-center mb-6">
+                <div class="w-10 h-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-4">
+                    6
+                </div>
+                <h2 class="text-2xl font-bold">JavaScript Mastery Roadmap</h2>
+            </div>
+            
+            <div class="roadmap-container">
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Foundation</h3>
+                    <p class="text-gray-400">Syntax, variables, data types, operators, control flow</p>
+                </div>
+                
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Core Concepts</h3>
+                    <p class="text-gray-400">Functions, objects, arrays, DOM manipulation</p>
+                </div>
+                
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Modern JavaScript</h3>
+                    <p class="text-gray-400">ES6+ features, asynchronous programming, APIs</p>
+                </div>
+                
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Tooling Ecosystem</h3>
+                    <p class="text-gray-400">npm, Webpack, Babel, testing frameworks</p>
+                </div>
+                
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Frontend Frameworks</h3>
+                    <p class="text-gray-400">React, Vue, or Angular</p>
+                </div>
+                
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Backend Development</h3>
+                    <p class="text-gray-400">Node.js, Express, databases</p>
+                </div>
+                
+                <div class="roadmap-item">
+                    <h3 class="text-xl font-semibold mb-2">Advanced Concepts</h3>
+                    <p class="text-gray-400">Design patterns, performance optimization, security</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <a href="#" class="nav-floating">
+        <i class="fas fa-rocket"></i> Start Learning Trail
+    </a>
+
+    <footer class="vscode-header py-12 px-4">
+        <div class="container mx-auto text-center">
+            <h3 class="text-xl font-bold mb-4">JavaScript Learning Trail</h3>
+            <p class="max-w-2xl mx-auto text-blue-300">
+                The ultimate self-contained JavaScript resource designed to transform beginners into job-ready developers without external resources.
+            </p>
+            <div class="flex justify-center space-x-4 mt-6">
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-github fa-lg"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-twitter fa-lg"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-linkedin fa-lg"></i>
+                </a>
+                <a href="#" class="text-gray-400 hover:text-white transition">
+                    <i class="fab fa-youtube fa-lg"></i>
+                </a>
+            </div>
+            <div class="mt-8 text-gray-500">
+                <p>© 2025 JavaScript Learning Trail. The ultimate legacy resource.</p>
+                <p class="mt-2">Designed to outshine all existing learning platforms</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Typed.js for animated text
+        document.addEventListener('DOMContentLoaded', function() {
+            // Hide preloader
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 1000);
+            
+            const typed = new Typed('#typed', {
+                strings: [
+                    "The ultimate JavaScript learning legacy",
+                    "From beginner to expert in one place",
+                    "Outshining all traditional resources",
+                    "Your complete self-contained journey"
+                ],
+                typeSpeed: 50,
+                backSpeed: 25,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|'
+            });
+            
+            // Toggle explanations
+            const explanationTriggers = document.querySelectorAll('.editor-body');
+            explanationTriggers.forEach(trigger => {
+                trigger.addEventListener('click', function() {
+                    const explanation = this.nextElementSibling;
+                    if (explanation && explanation.classList.contains('explanation')) {
+                        explanation.classList.toggle('active');
+                    }
+                });
+            });
+            
+            // Section navigation highlighting
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.section-nav a');
+            
+            window.addEventListener('scroll', function() {
+                let current = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (scrollY >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Code Runner functionality
+            const floatingBtn = document.getElementById('floatingBtn');
+            const introPopup = document.getElementById('introPopup');
+            const closePopup = document.getElementById('closePopup');
+            const launchEditor = document.getElementById('launchEditor');
+            const overlay = document.getElementById('overlay');
+            const closeOverlay = document.getElementById('closeOverlay');
+            const editorFrame = document.getElementById('editorFrame');
+            const iframeLoader = document.getElementById('iframeLoader');
+
+            floatingBtn.addEventListener('click', () => {
+                introPopup.style.display = introPopup.style.display === 'block' ? 'none' : 'block';
+            });
+
+            closePopup.addEventListener('click', () => { introPopup.style.display = 'none'; });
+
+            launchEditor.addEventListener('click', () => {
+                introPopup.style.display = 'none';
+                overlay.style.display = 'flex';
+                iframeLoader.style.display = 'flex';
+                editorFrame.style.display = 'none';
+                // Slight delay for realistic loading effect
+                setTimeout(() => {
+                    editorFrame.src = 'code-editor-v2.0/index.html';
+                }, 500);
+            });
+
+            editorFrame.addEventListener('load', () => {
+                iframeLoader.style.display = 'none';
+                editorFrame.style.display = 'block';
+            });
+
+            closeOverlay.addEventListener('click', () => { overlay.style.display='none'; editorFrame.src=''; });
+            overlay.addEventListener('click', (e)=>{ if(e.target===overlay){ overlay.style.display='none'; editorFrame.src=''; }});
+            document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && overlay.style.display==='flex'){ overlay.style.display='none'; editorFrame.src=''; }});
+            
+            // Quiz button functionality
+            const quizButton = document.getElementById('quiz-challenge-btn');
+            if (quizButton) {
+                quizButton.addEventListener('click', function() {
+                    // Add a click effect
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                    
+                    // Store the current section for returning
+                    localStorage.setItem('lastSection', 'quiz-challenge');
+                    
+                    // Get the current unit name from the page
+                    const unitTitle = document.querySelector('h1')?.textContent || 'JavaScript Learning Trail';
+                    
+                    // Store the unit name for the quiz page
+                    localStorage.setItem('currentUnit', unitTitle);
+                    
+                    // Add a loading state to the button
+                    const originalText = quizButton.innerHTML;
+                    quizButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Launching...';
+                    quizButton.disabled = true;
+                    
+                    // Redirect to quiz page after a brief delay for effect
+                    setTimeout(() => {
+                        window.location.href = 'Quize/unit3.html';
+                    }, 100);
+                });
+            }
+            
+            // Check if returning from quiz and show welcome back message
+            if (localStorage.getItem('returningFromQuiz') === 'true') {
+                // Create a welcome back notification
+                const notification = document.createElement('div');
+                notification.className = 'fixed top-4 right-4 bg-gradient-to-r from-green-500 to-green-600 text-white p-4 rounded-xl shadow-xl z-50 flex items-center animate-pulse';
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas fa-check-circle mr-3 text-xl"></i>
+                        <div>
+                            <p class="font-semibold">Welcome back!</p>
+                            <p class="text-sm opacity-90">Ready to continue your learning journey?</p>
+                        </div>
+                    </div>
+                    <button class="ml-4 text-white opacity-70 hover:opacity-100" id="closeNotification">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                document.body.appendChild(notification);
+                
+                // Close notification button
+                document.getElementById('closeNotification').addEventListener('click', function() {
+                    notification.remove();
+                });
+                
+                // Remove notification after 5 seconds
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.classList.add('animate-pulse');
+                        setTimeout(() => {
+                            if (notification.parentNode) notification.remove();
+                        }, 500);
+                    }
+                }, 5000);
+                
+                // Clear the flag
+                localStorage.removeItem('returningFromQuiz');
+            }
+        });
+        
+        // Function to run code examples
+        function runCode(button) {
+            const codeEditor = button.closest('.interactive-code');
+            const outputPanel = codeEditor.querySelector('.output-panel');
+            
+            // Show the output panel
+            outputPanel.classList.add('active');
+            
+            // Add a visual feedback to the button
+            button.innerHTML = '<i class="fas fa-check"></i> Ran';
+            button.style.background = 'var(--gradient-success)';
+            
+            setTimeout(() => {
+                button.innerHTML = '<i class="fas fa-play"></i> Run';
+                button.style.background = 'var(--gradient-success)';
+            }, 2000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Fundamentals - Legacy Learning Trail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-dark: #1d4ed8;
+            --accent: #8b5cf6;
+            --accent-dark: #7c3aed;
+            --text: #1f2937;
+            --text-light: #6b7280;
+            --bg: #ffffff;
+            --bg-alt: #f9fafb;
+            --border: #e5e7eb;
+        }
+
+        .dark-theme {
+            --primary: #60a5fa;
+            --primary-dark: #3b82f6;
+            --accent: #a78bfa;
+            --accent-dark: #8b5cf6;
+            --text: #f9fafb;
+            --text-light: #d1d5db;
+            --bg: #111827;
+            --bg-alt: #1f2937;
+            --border: #374151;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        .module-card {
+            background: var(--bg-alt);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .module-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+        }
+
+        .progress-bar {
+            height: 8px;
+            background-color: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 10px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .nav-floating {
+            position: fixed;
+            right: 1.5rem;
+            bottom: 1.5rem;
+            background: var(--primary);
+            padding: 0.75rem 1.5rem;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.7);
+            cursor: pointer;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-floating:hover {
+            background: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(59, 130, 246, 0.9);
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 15px rgba(59, 130, 246, 0.7); }
+            50% { transform: scale(1.05); box-shadow: 0 0 20px rgba(59, 130, 246, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 15px rgba(59, 130, 246, 0.7); }
+        }
+
+        .testimonial-card {
+            background: var(--bg-alt);
+            border-radius: 16px;
+            padding: 24px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .cta-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .secondary-button {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid var(--border);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .secondary-button:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .toggle-container {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--border);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .toggle-button {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s;
+        }
+
+        .dark-theme .toggle-container {
+            background: var(--primary);
+        }
+
+        .dark-theme .toggle-button {
+            transform: translateX(30px);
+        }
+
+        .stats-card {
+            background: var(--bg-alt);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .stats-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .module-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: var(--primary);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: bold;
+        }
+
+        .pro-badge {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .gamified-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .gamified-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .gamified-button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+
+        .gamified-button.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--bg-alt);
+            padding: 8px 16px;
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            font-size: 0.875rem;
+        }
+
+        .code-editor {
+            background: #1e1e1e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            margin: 1.5rem 0;
+        }
+
+        .editor-header {
+            background-color: #2d2d2d;
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #3c3c3c;
+        }
+
+        .editor-title {
+            font-size: 0.9rem;
+            color: #d4d4d4;
+            font-weight: 500;
+        }
+
+        .editor-buttons {
+            display: flex;
+            margin-left: 10px;
+        }
+
+        .editor-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+
+        .btn-red { background-color: #ff5f56; }
+        .btn-yellow { background-color: #ffbd2e; }
+        .btn-green { background-color: #27c93f; }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: white;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        .scroll-line {
+            width: 2px;
+            height: 30px;
+            background: white;
+            margin-top: 8px;
+        }
+
+        .phase-indicator {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 2rem;
+        }
+
+        .phase-indicator::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--primary);
+        }
+
+        .learning-path {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .module-progress {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+        }
+
+        .ear-animation {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 20px;
+        }
+
+        .ear {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: var(--primary);
+            border-radius: 50% 50% 0 0;
+            top: 0;
+            animation: earMove 3s infinite alternate;
+        }
+
+        .ear-left {
+            left: 10px;
+            transform: rotate(-30deg);
+        }
+
+        .ear-right {
+            right: 10px;
+            transform: rotate(30deg);
+        }
+
+        .ear-inner {
+            position: absolute;
+            width: 10px;
+            height: 15px;
+            background: var(--accent);
+            border-radius: 50% 50% 0 0;
+            top: 5px;
+            left: 5px;
+        }
+
+        @keyframes earMove {
+            0%, 100% { transform: rotate(-30deg); }
+            50% { transform: rotate(-10deg); }
+        }
+
+        @keyframes earMoveRight {
+            0%, 100% { transform: rotate(30deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        .ear-right {
+            animation: earMoveRight 3s infinite alternate;
+        }
+
+        .floating-element {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .hologram-effect {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hologram-effect::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.1) 50%,
+                rgba(255,255,255,0) 100%
+            );
+            transform: rotate(30deg);
+            animation: hologram 5s linear infinite;
+        }
+
+        @keyframes hologram {
+            0% { transform: translateY(-100%) rotate(30deg); }
+            100% { transform: translateY(100%) rotate(30deg); }
+        }
+
+        .progress-ear {
+            width: 100%;
+            height: 80px;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .ear-track {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            transform: translateY(-50%);
+        }
+
+        .ear-progress {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            height: 8px;
+            background: linear-gradient(to right, var(--primary), var(--accent));
+            border-radius: 4px;
+            transform: translateY(-50%);
+            transition: width 0.5s ease;
+        }
+
+        .ear-marker {
+            position: absolute;
+            top: 50%;
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .ear-marker:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+        }
+
+        .ear-marker.active {
+            background: var(--accent);
+            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.3);
+        }
+
+        .module-page {
+            display: none;
+            padding: 2rem;
+            background: var(--bg);
+            border-radius: 16px;
+            margin: 2rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .module-page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-button:hover {
+            transform: translateX(-5px);
+        }
+
+        .module-content {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+        }
+
+        .module-sidebar {
+            background: var(--bg-alt);
+            border-radius: 12px;
+            padding: 1.5rem;
+            height: fit-content;
+        }
+
+        .lesson-list {
+            list-style: none;
+            padding: 0;
+            margin: 1rem 0;
+        }
+
+        .lesson-item {
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .lesson-item:hover {
+            background: rgba(59, 130, 246, 0.1);
+        }
+
+        .lesson-item.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .lesson-check {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lesson-item.active .lesson-check {
+            background: white;
+            border-color: white;
+            color: var(--primary);
+        }
+
+        .lesson-item.completed .lesson-check {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .completion-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--primary);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            margin-top: 1rem;
+        }
+
+        /* PIN Modal Styles */
+        .pin-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .pin-modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .pin-modal-content {
+            background: var(--bg);
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            transition: transform 0.4s ease;
+        }
+
+        .pin-modal.active .pin-modal-content {
+            transform: translateY(0);
+        }
+
+        .pin-input {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin: 20px 0;
+        }
+
+        .pin-digit {
+            width: 50px;
+            height: 60px;
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: var(--bg-alt);
+            color: var(--text);
+            transition: all 0.3s ease;
+        }
+
+        .pin-digit:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.3);
+        }
+
+        .pin-error {
+            color: #ef4444;
+            margin-top: 10px;
+            display: none;
+        }
+
+        .dev-popup-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-light);
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .dev-popup-close:hover {
+            color: var(--text);
+        }
+
+        .dev-popup-button {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .dev-popup-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .dev-popup-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        /* Next Steps Section */
+        .next-steps {
+            text-align: center;
+            padding: 3rem 1rem;
+            background: linear-gradient(135deg, var(--bg-alt) 0%, var(--bg) 100%);
+            border-radius: 20px;
+            margin: 3rem 0;
+            border: 1px solid var(--border);
+        }
+
+        .glow-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .glow-btn:hover {
+            transform: scale(1.03);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+        }
+
+        /* Responsive fixes */
+        @media (max-width: 768px) {
+            .module-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .progress-ear {
+                display: none;
+            }
+            
+            .nav-floating {
+                bottom: 1rem;
+                right: 1rem;
+                padding: 0.5rem 1rem;
+                font-size: 0.875rem;
+            }
+            
+            .hero-bg .container {
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+            
+            .learning-path {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .learning-path {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero-bg h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-bg p {
+                font-size: 1.125rem;
+            }
+            
+            .grid-cols-2, .grid-cols-3, .grid-cols-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="font-sans">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 transition-all duration-300">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center space-x-2">
+                    <!-- 5IRE Logo Mark -->
+                    <div class="relative">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3b82f6] via-[#6366f1] to-[#8b5cf6] flex items-center justify-center shadow-lg shadow-indigo-500/20">
+                            <div class="absolute inset-0 border border-white/20 rounded-xl"></div>
+                            <span class="text-white font-extrabold text-xl tracking-tight">5</span>
+                        </div>
+                        <div class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#d4af37] border-2 border-white shadow-md shadow-yellow-500/30"></div>
+                    </div>
+
+                    <!-- 5IRE Logo Text -->
+                    <div class="flex flex-col ml-2">
+                        <span class="text-2xl font-extrabold bg-gradient-to-r from-[#3b82f6] via-[#6366f1] to-[#8b5cf6] bg-clip-text text-transparent">
+                            5IRE
+                        </span>
+                        <span class="text-[10px] font-semibold text-gray-500 tracking-widest">
+                            BLOCKCHAIN ECOSYSTEM
+                        </span>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="index.html" class="font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Home</a>
+                    <a href="index.html#platform" class="font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Platform</a>
+                    <a href="index.html#curriculum" class="font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Curriculum</a>
+                    <a href="index.html#testimonials" class="font-medium hover:text-blue-600 dark:hover:text-blue-400 transition-colors">Testimonials</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <span class="text-sm hidden sm:inline">Light</span>
+                        <div class="toggle-container" id="themeToggle">
+                            <div class="toggle-button"></div>
+                        </div>
+                        <span class="text-sm hidden sm:inline">Dark</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- CSS Fundamentals Content -->
+        <section class="mb-12">
+            <div class="max-w-4xl mx-auto">
+                <h1 class="text-4xl md:text-5xl font-bold mb-6 text-center">CSS Fundamentals</h1>
+                <p class="text-xl text-gray-600 dark:text-gray-300 text-center mb-12">
+                    Master the art of styling web pages with modern CSS techniques and best practices.
+                </p>
+
+                <div class="module-card mb-8">
+                    <h2 class="text-2xl font-bold mb-4">What You'll Learn</h2>
+                    <ul class="list-disc pl-6 space-y-2 text-gray-600 dark:text-gray-300">
+                        <li>CSS selectors and specificity</li>
+                        <li>Box model and layout fundamentals</li>
+                        <li>Flexbox and CSS Grid for modern layouts</li>
+                        <li>Responsive design with media queries</li>
+                        <li>CSS transitions and animations</li>
+                        <li>CSS variables and custom properties</li>
+                    </ul>
+                </div>
+
+                <div class="code-editor mb-8">
+                    <div class="editor-header flex items-center justify-between px-4 py-2 bg-[#1e1e1e] border-b border-gray-700">
+                        <div class="editor-buttons flex space-x-2">
+                            <span class="editor-btn w-3 h-3 rounded-full bg-[#ff5f56]"></span>
+                            <span class="editor-btn w-3 h-3 rounded-full bg-[#ffbd2e]"></span>
+                            <span class="editor-btn w-3 h-3 rounded-full bg-[#27c93f]"></span>
+                        </div>
+                        <div class="editor-title text-sm text-gray-300 font-mono">styles.css — CSS Fundamentals</div>
+                        <div></div>
+                    </div>
+
+                    <div class="bg-[#1e1e1e] p-6 overflow-x-auto">
+                        <pre class="text-sm font-mono leading-relaxed">
+<code>
+<span class="text-gray-500">/* CSS Variables for consistent theming */</span><br>
+<span class="text-blue-400">:root</span> {<br>
+&nbsp;&nbsp;<span class="text-emerald-400">--primary-color</span>: <span class="text-amber-300">#3b82f6</span>;<br>
+&nbsp;&nbsp;<span class="text-emerald-400">--secondary-color</span>: <span class="text-amber-300">#8b5cf6</span>;<br>
+&nbsp;&nbsp;<span class="text-emerald-400">--text-color</span>: <span class="text-amber-300">#1f2937</span>;<br>
+&nbsp;&nbsp;<span class="text-emerald-400">--bg-color</span>: <span class="text-amber-300">#ffffff</span>;<br>
+}<br><br>
+
+<span class="text-gray-500">/* Modern CSS Grid Layout */</span><br>
+<span class="text-purple-400">.container</span> {<br>
+&nbsp;&nbsp;<span class="text-blue-400">display</span>: <span class="text-amber-300">grid</span>;<br>
+&nbsp;&nbsp;<span class="text-blue-400">grid-template-columns</span>: <span class="text-amber-300">repeat(auto-fit, minmax(300px, 1fr))</span>;<br>
+&nbsp;&nbsp;<span class="text-blue-400">gap</span>: <span class="text-amber-300">2rem</span>;<br>
+&nbsp;&nbsp;<span class="text-blue-400">padding</span>: <span class="text-amber-300">2rem</span>;<br>
+}<br><br>
+
+<span class="text-gray-500">/* Responsive design with media queries */</span><br>
+<span class="text-blue-400">@media</span> (<span class="text-blue-400">max-width</span>: <span class="text-amber-300">768px</span>) {<br>
+&nbsp;&nbsp;<span class="text-purple-400">.container</span> {<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">grid-template-columns</span>: <span class="text-amber-300">1fr</span>;<br>
+&nbsp;&nbsp;&nbsp;&nbsp;<span class="text-blue-400">padding</span>: <span class="text-amber-300">1rem</span>;<br>
+&nbsp;&nbsp;}<br>
+}<br><br>
+
+<span class="text-gray-500">/* Smooth transitions */</span><br>
+<span class="text-purple-400">.card</span> {<br>
+&nbsp;&nbsp;<span class="text-blue-400">transition</span>: <span class="text-amber-300">all 0.3s ease</span>;<br>
+&nbsp;&nbsp;<span class="text-blue-400">transform</span>: <span class="text-amber-300">translateY(0)</span>;<br>
+}<br><br>
+
+<span class="text-purple-400">.card:hover</span> {<br>
+&nbsp;&nbsp;<span class="text-blue-400">transform</span>: <span class="text-amber-300">translateY(-5px)</span>;<br>
+&nbsp;&nbsp;<span class="text-blue-400">box-shadow</span>: <span class="text-amber-300">0 10px 25px rgba(0, 0, 0, 0.1)</span>;<br>
+}
+</code>
+                        </pre>
+                    </div>
+                </div>
+
+                <div class="flex justify-center space-x-4 mb-12">
+                    <button class="gamified-button" onclick="markModuleComplete()">
+                        <i class="fas fa-check-circle mr-2"></i> Mark as Complete
+                    </button>
+                    <button class="gamified-button secondary" onclick="practiceExercise()">
+                        <i class="fas fa-code mr-2"></i> Practice Exercise
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Next Steps Section -->
+        <section class="next-steps">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                Mastered CSS Fundamentals?
+            </h2>
+            
+            <p class="text-xl text-gray-600 dark:text-gray-300 max-w-2xl mx-auto mb-10">
+                Continue your journey to become a complete frontend developer with JavaScript Fundamentals.
+            </p>
+            
+            <button id="continueButton" class="glow-btn px-8 py-4 text-lg">
+                <i class="fas fa-arrow-right mr-3"></i> Continue to Unit 4: JavaScript Fundamentals
+            </button>
+        </section>
+    </main>
+
+    <!-- PIN Unlock Modal -->
+    <div class="pin-modal" id="pinModal">
+        <div class="pin-modal-content">
+            <button class="dev-popup-close" id="pinModalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="dev-popup-icon">
+                <i class="fas fa-lock"></i>
+            </div>
+            <h3 class="text-2xl font-bold mb-4">Unlock JavaScript Fundamentals</h3>
+            <p class="text-gray-600 dark:text-gray-300 mb-6">Enter your PIN to unlock Unit 4: JavaScript Fundamentals</p>
+            <div class="pin-input">
+                <input type="text" maxlength="1" class="pin-digit" id="pin1">
+                <input type="text" maxlength="1" class="pin-digit" id="pin2">
+                <input type="text" maxlength="1" class="pin-digit" id="pin3">
+                <input type="text" maxlength="1" class="pin-digit" id="pin4">
+            </div>
+            <div class="pin-error" id="pinError">
+                <i class="fas fa-exclamation-circle mr-1"></i> Incorrect PIN. Please try again.
+            </div>
+            <button class="dev-popup-button mt-4" id="pinSubmit">
+                <i class="fas fa-unlock mr-1"></i> Unlock Unit
+            </button>
+            <p class="text-sm text-gray-500 mt-4">Hint: The PIN is 6221</p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-10 h-10 rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center text-white font-bold text-xl">
+                            LT
+                        </div>
+                        <div>
+                            <h3 class="font-bold">Legacy Learning Trail</h3>
+                        </div>
+                    </div>
+                    <p class="text-gray-400">Building the future of education through innovative, accessible, and engaging learning experiences.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Platform</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html#platform" class="hover:text-white transition-colors">Learning Paths</a></li>
+                        <li><a href="index.html#platform" class="hover:text-white transition-colors">Interactive Projects</a></li>
+                        <li><a href="index.html#platform" class="hover:text-white transition-colors">Progress Analytics</a></li>
+                        <li><a href="index.html#platform" class="hover:text-white transition-colors">Educator Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Curriculum</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html#curriculum" class="hover:text-white transition-colors">Web Development</a></li>
+                        <li><a href="index.html#curriculum" class="hover:text-white transition-colors">Data Science</a></li>
+                        <li><a href="index.html#curriculum" class="hover:text-white transition-colors">AI & Machine Learning</a></li>
+                        <li><a href="index.html#curriculum" class="hover:text-white transition-colors">Full Curriculum</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>nuhumuhammaddatti@gmail.com</li>
+                        <li>Abuja, Nigeria</li>
+                        <li>+234 808 844 0095</li>
+                        <li>+234 814 245 4519</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="pt-8 border-t border-gray-800 text-center text-gray-400">
+                <p>© 2025 Legacy Learning Trail. All rights reserved. A better future for education.</p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#" class="nav-floating" id="backToTopBtn">
+        <i class="fas fa-arrow-up"></i> Back to Top
+    </a>
+
+    <script>
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-theme');
+            const isDark = document.body.classList.contains('dark-theme');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // Initialize with user preference
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-theme');
+        }
+
+        // PIN Unlock Functionality
+        const pinModal = document.getElementById('pinModal');
+        const pinModalClose = document.getElementById('pinModalClose');
+        const pinSubmit = document.getElementById('pinSubmit');
+        const pinError = document.getElementById('pinError');
+        const pinInputs = document.querySelectorAll('.pin-digit');
+        const continueButton = document.getElementById('continueButton');
+
+        // Default PIN
+        const correctPIN = "6221";
+
+        // Show PIN modal when continue button is clicked
+        continueButton.addEventListener('click', () => {
+            // Check if the module is already completed
+            const isCompleted = localStorage.getItem('cssFundamentalsCompleted');
+            
+            if (isCompleted === 'true') {
+                // If completed, redirect to home page with unlock parameter
+                window.location.href = 'index.html?unlock=javascript';
+            } else {
+                // If not completed, show completion confirmation first
+                if (confirm('Have you completed all exercises in CSS Fundamentals?')) {
+                    localStorage.setItem('cssFundamentalsCompleted', 'true');
+                    window.location.href = 'index.html?unlock=javascript';
+                }
+            }
+        });
+
+        // Close PIN modal
+        pinModalClose.addEventListener('click', () => {
+            pinModal.classList.remove('active');
+            resetPINInputs();
+        });
+
+        // PIN input handling
+        pinInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value;
+                
+                // Only allow numbers
+                if (!/^\d*$/.test(value)) {
+                    e.target.value = '';
+                    return;
+                }
+                
+                // Move to next input if current input has a value
+                if (value && index < pinInputs.length - 1) {
+                    pinInputs[index + 1].focus();
+                }
+                
+                // If last input has a value, enable submit button
+                if (index === pinInputs.length - 1 && value) {
+                    pinSubmit.disabled = false;
+                }
+            });
+            
+            // Handle backspace
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !input.value && index > 0) {
+                    pinInputs[index - 1].focus();
+                }
+            });
+        });
+
+        // Submit PIN
+        pinSubmit.addEventListener('click', () => {
+            const enteredPIN = Array.from(pinInputs).map(input => input.value).join('');
+            
+            if (enteredPIN === correctPIN) {
+                // Unlock JavaScript module
+                localStorage.setItem('javascriptUnlocked', 'true');
+                
+                // Close modal and show success message
+                pinModal.classList.remove('active');
+                resetPINInputs();
+                
+                // Show success notification
+                showNotification('JavaScript Fundamentals unlocked successfully!', 'success');
+                
+                // Redirect to JavaScript module after a short delay
+                setTimeout(() => {
+                    window.location.href = 'javascript-fundamentals.html';
+                }, 1500);
+            } else {
+                // Show error
+                pinError.style.display = 'block';
+                resetPINInputs();
+                pinInputs[0].focus();
+            }
+        });
+
+        // Reset PIN inputs
+        function resetPINInputs() {
+            pinInputs.forEach(input => {
+                input.value = '';
+            });
+            pinError.style.display = 'none';
+        }
+
+        // Show notification
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 flex items-center ${
+                type === 'success' ? 'bg-green-500 text-white' : 'bg-blue-500 text-white'
+            }`;
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'info-circle'} mr-2"></i>
+                <span>${message}</span>
+                <button class="ml-4 text-white opacity-70 hover:opacity-100" id="closeNotification">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            document.body.appendChild(notification);
+            
+            // Close notification button
+            document.getElementById('closeNotification').addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.remove();
+                }
+            }, 5000);
+        }
+
+        // Mark module as complete
+        function markModuleComplete() {
+            localStorage.setItem('cssFundamentalsCompleted', 'true');
+            showNotification('CSS Fundamentals marked as complete!', 'success');
+            
+            // Update button text
+            continueButton.innerHTML = '<i class="fas fa-arrow-right mr-3"></i> Continue to Unit 4: JavaScript Fundamentals (Ready)';
+        }
+
+        // Practice exercise
+        function practiceExercise() {
+            showNotification('Opening practice exercise...', 'info');
+            
+            // In a real implementation, this would open a code editor
+            setTimeout(() => {
+                showNotification('Practice exercise loaded successfully!', 'success');
+            }, 1000);
+        }
+
+        // Back to top button
+        document.getElementById('backToTopBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Check if we need to show the PIN modal (if coming from home page with unlock parameter)
+        window.addEventListener('DOMContentLoaded', () => {
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('unlock') === 'javascript') {
+                // Show PIN modal
+                pinModal.classList.add('active');
+                pinInputs[0].focus();
+            }
+        });
+    </script>
+</body>
+</html>

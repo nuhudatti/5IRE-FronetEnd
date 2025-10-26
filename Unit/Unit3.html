@@ -1,0 +1,2236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy Learning Trail | CSS Fundamentals</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#7c3aed',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                        success: '#10b981',
+                        info: '#3b82f6',
+                        warning: '#f59e0b'
+                    },
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .header-glow {
+            text-shadow: 0 0 15px rgba(66, 153, 225, 0.5);
+        }
+        
+        .card-gradient {
+            background: linear-gradient(145deg, #1e293b 0%, #0f172a 100%);
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            border-radius: 16px;
+        }
+        
+        .card-gradient:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.2);
+            border-color: rgba(59, 130, 246, 0.5);
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(100, 116, 139, 0.2);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            border-radius: 4px;
+        }
+        
+        .code-block {
+            background: #0d1421;
+            border-left: 4px solid #2563eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .glow-btn {
+            background: linear-gradient(90deg, #2563eb, #7c3aed);
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-btn:hover {
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 24px;
+            width: 4px;
+            background: linear-gradient(to bottom, #2563eb, #7c3aed);
+        }
+        
+        .animate-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .interactive-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .interactive-card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 15px 35px rgba(59, 130, 246, 0.25);
+        }
+        
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(37, 99, 235, 0.15);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            color: #93c5fd;
+            margin: 2px;
+        }
+        
+        .quiz-option {
+            transition: all 0.2s ease;
+        }
+        
+        .quiz-option:hover {
+            background: rgba(37, 99, 235, 0.2);
+        }
+        
+        .editor-line {
+            display: block;
+            padding: 2px 15px;
+            font-family: monospace;
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .timeline-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            position: absolute;
+            left: 20px;
+            top: 8px;
+            background: #2563eb;
+        }
+        
+        .box-model-demo {
+            position: relative;
+            background: #1e293b;
+            border: 1px dashed #64748b;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .box-model-element {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            border: 4px solid #7c3aed;
+            border-radius: 4px;
+        }
+        
+        .selector-demo {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .selector-demo-element {
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .flex-demo {
+            display: flex;
+            gap: 15px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .flex-item {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            flex: 1;
+            text-align: center;
+        }
+        
+        .grid-demo {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            background: #1e293b;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+        
+        .grid-item {
+            background: #7c3aed;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .responsive-demo {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .device-mockup {
+            position: relative;
+            border: 2px solid #64748b;
+            border-radius: 20px;
+            width: 300px;
+            height: 600px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+        
+        .device-screen {
+            position: absolute;
+            top: 20px;
+            left: 10px;
+            right: 10px;
+            bottom: 20px;
+            background: white;
+            overflow: auto;
+        }
+        
+        .media-query-editor {
+            background: #0d1421;
+            border-radius: 8px;
+            padding: 20px;
+        }
+        
+        .css-property {
+            background: rgba(37, 99, 235, 0.1);
+            border-left: 3px solid #2563eb;
+            padding: 12px 15px;
+            margin-bottom: 15px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="font-body">
+    <!-- Preload Start -->
+        <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#7c3aed',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                        success: '#10b981',
+                        info: '#3b82f6',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        
+        /* Preloader Styles */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1.2s cubic-bezier(0.65, 0, 0.35, 1), visibility 1.2s;
+            overflow: hidden;
+        }
+
+        #preloader.fade-out {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .preloader-container {
+            text-align: center;
+            color: white;
+            max-width: 90%;
+            width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* Quantum Orb Animation */
+        .quantum-orb {
+            width: min(30vw, 200px);
+            height: min(30vw, 200px);
+            margin: 0 auto 3rem;
+            position: relative;
+            filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        }
+
+        .orb-core {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 30%;
+            height: 30%;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 
+                0 0 30px rgba(255, 255, 255, 0.8),
+                0 0 60px rgba(255, 255, 255, 0.5),
+                0 0 90px rgba(255, 255, 255, 0.3);
+            animation: pulse 3s infinite alternate;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            font-weight: bold;
+            color: #2563eb;
+        }
+
+        .orb-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .ring-1 {
+            width: 60%;
+            height: 60%;
+            animation: rotate 20s linear infinite;
+            border-color: #3b82f6;
+        }
+
+        .ring-2 {
+            width: 80%;
+            height: 80%;
+            animation: rotate 15s linear infinite reverse;
+            border-color: #7c3aed;
+        }
+
+        .ring-3 {
+            width: 100%;
+            height: 100%;
+            animation: rotate 25s linear infinite;
+            border-color: #10b981;
+        }
+
+        .orb-particle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: white;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .particle-1 {
+            top: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: particle-1 4s ease-in-out infinite;
+            background: #3b82f6;
+        }
+
+        .particle-2 {
+            top: 50%;
+            right: 5%;
+            transform: translateY(-50%);
+            animation: particle-2 3.5s ease-in-out infinite;
+            background: #7c3aed;
+        }
+
+        .particle-3 {
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: particle-3 5s ease-in-out infinite;
+            background: #10b981;
+        }
+
+        .particle-4 {
+            top: 50%;
+            left: 5%;
+            transform: translateY(-50%);
+            animation: particle-4 4.5s ease-in-out infinite;
+            background: #f59e0b;
+        }
+
+        /* Logo Animation */
+        .preloader-logo {
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .logo-container {
+            display: inline-flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .logo-icon {
+            width: clamp(60px, 15vw, 80px);
+            height: clamp(60px, 15vw, 80px);
+            border-radius: 20px;
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.3),
+                0 0 0 2px rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to bottom right,
+                rgba(255,255,255,0) 0%,
+                rgba(255,255,255,0.1) 50%,
+                rgba(255,255,255,0) 100%
+            );
+            transform: rotate(30deg);
+            animation: hologram 5s linear infinite;
+        }
+
+        .logo-icon span {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            font-weight: 900;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text {
+            text-align: left;
+        }
+
+        .logo-text h1 {
+            font-size: clamp(2rem, 8vw, 3rem);
+            font-weight: 900;
+            background: linear-gradient(to right, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .logo-text p {
+            font-size: clamp(0.7rem, 2vw, 0.9rem);
+            letter-spacing: 4px;
+            opacity: 0.8;
+            font-weight: 600;
+        }
+
+        /* Progress Section */
+        .preloader-progress {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 2rem;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+            opacity: 0.9;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2563eb, #7c3aed, #10b981);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        .preloader-message {
+            font-size: clamp(1rem, 3.5vw, 1.2rem);
+            margin-bottom: 1.5rem;
+            min-height: 1.8rem;
+            font-weight: 500;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Tech Stack */
+        .tech-stack {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: clamp(1rem, 3vw, 1.5rem);
+            margin-top: 2rem;
+            opacity: 0.8;
+        }
+
+        .tech-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            transition: transform 0.3s ease;
+        }
+
+        .tech-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .tech-icon {
+            width: clamp(35px, 10vw, 40px);
+            height: clamp(35px, 10vw, 40px);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            transition: all 0.3s ease;
+        }
+
+        .tech-icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1);
+        }
+
+        /* Floating Particles Background */
+        .floating-particles {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: floatParticle 15s infinite linear;
+        }
+
+        .particle:nth-child(1) {
+            width: 20px;
+            height: 20px;
+            top: 10%;
+            left: 20%;
+            animation-duration: 20s;
+            background: rgba(59, 130, 246, 0.6);
+        }
+
+        .particle:nth-child(2) {
+            width: 15px;
+            height: 15px;
+            top: 60%;
+            left: 80%;
+            animation-duration: 25s;
+            background: rgba(124, 58, 237, 0.6);
+        }
+
+        .particle:nth-child(3) {
+            width: 25px;
+            height: 25px;
+            top: 80%;
+            left: 40%;
+            animation-duration: 18s;
+            background: rgba(16, 185, 129, 0.6);
+        }
+
+        .particle:nth-child(4) {
+            width: 10px;
+            height: 10px;
+            top: 30%;
+            left: 60%;
+            animation-duration: 22s;
+            background: rgba(245, 158, 11, 0.6);
+        }
+
+        .particle:nth-child(5) {
+            width: 18px;
+            height: 18px;
+            top: 50%;
+            left: 10%;
+            animation-duration: 17s;
+            background: rgba(239, 68, 68, 0.6);
+        }
+
+        /* Control Panel */
+        .control-panel {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 12px;
+            padding: 15px;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+            backdrop-filter: blur(10px);
+            z-index: 10000;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-panel h3 {
+            font-size: 1rem;
+            margin-bottom: 10px;
+            color: #e2e8f0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .control-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+
+        .control-btn {
+            background: rgba(37, 99, 235, 0.2);
+            border: 1px solid rgba(37, 99, 235, 0.4);
+            color: #e2e8f0;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+        }
+
+        .control-btn:hover {
+            background: rgba(37, 99, 235, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% { transform: translate(-50%, -50%) scale(1); }
+            100% { transform: translate(-50%, -50%) scale(1.1); }
+        }
+
+        @keyframes rotate {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        @keyframes particle-1 {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(20px); opacity: 0.5; }
+        }
+
+        @keyframes particle-2 {
+            0%, 100% { transform: translateY(-50%) translateX(0); opacity: 1; }
+            50% { transform: translateY(-50%) translateX(-20px); opacity: 0.5; }
+        }
+
+        @keyframes particle-3 {
+            0%, 100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            50% { transform: translateX(-50%) translateY(-20px); opacity: 0.5; }
+        }
+
+        @keyframes particle-4 {
+            0%, 100% { transform: translateY(-50%) translateX(0); opacity: 1; }
+            50% { transform: translateY(-50%) translateX(20px); opacity: 0.5; }
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes hologram {
+            0% { transform: translateY(-100%) rotate(30deg); }
+            100% { transform: translateY(100%) rotate(30deg); }
+        }
+
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Ultra-responsive design */
+        @media (max-width: 768px) {
+            .preloader-container {
+                padding: 1.5rem;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                gap: 0.5rem;
+            }
+            
+            .tech-stack {
+                gap: 0.8rem;
+            }
+            
+            .control-panel {
+                top: 10px;
+                right: 10px;
+                padding: 10px;
+            }
+            
+            .control-buttons {
+                gap: 5px;
+            }
+            
+            .control-btn {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .preloader-container {
+                padding: 1rem;
+            }
+            
+            .quantum-orb {
+                margin-bottom: 2rem;
+            }
+            
+            .logo-icon {
+                border-radius: 15px;
+            }
+            
+            .tech-stack {
+                gap: 0.5rem;
+            }
+        }
+
+        @media (max-width: 320px) {
+            .preloader-container {
+                padding: 0.5rem;
+            }
+            
+            .logo-text h1 {
+                font-size: 1.8rem;
+            }
+            
+            .logo-text p {
+                font-size: 0.6rem;
+                letter-spacing: 2px;
+            }
+            
+            .tech-stack {
+                gap: 0.3rem;
+            }
+            
+            .tech-icon {
+                width: 30px;
+                height: 30px;
+            }
+        }
+    </style>
+    <!-- Control Panel -->
+    <!-- <div class="control-panel">
+        <h3>Preloader Controls</h3>
+        <div class="control-buttons">
+            <button class="control-btn" id="resetPreloader">Reset</button>
+            <button class="control-btn" id="pausePreloader">Pause</button>
+            <button class="control-btn" id="changeTheme">Change Theme</button>
+            <button class="control-btn" id="changeLogo">Change Logo</button>
+        </div>
+    </div> -->
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <!-- Animated Background Elements -->
+        <div class="floating-particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        
+        <div class="preloader-container">
+            <!-- Quantum Orb Animation -->
+            <div class="quantum-orb">
+                <div class="orb-ring ring-1"></div>
+                <div class="orb-ring ring-2"></div>
+                <div class="orb-ring ring-3"></div>
+                <div class="orb-core" id="orbText">5</div>
+                <div class="orb-particle particle-1"></div>
+                <div class="orb-particle particle-2"></div>
+                <div class="orb-particle particle-3"></div>
+                <div class="orb-particle particle-4"></div>
+            </div>
+            
+            <!-- Logo -->
+            <div class="preloader-logo">
+                <div class="logo-container">
+                    <div class="logo-icon" id="logoIcon">
+                        <span id="logoText">3</span>
+                    </div>
+                    <div class="logo-text">
+                        <h1 id="logoTitle">UNIT</h1>
+                        <p id="logoSubtitle">CSS</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Progress Section -->
+            <div class="preloader-progress">
+                <div class="progress-info">
+                    <span id="loaded-modules">Initializing Learning Matrix...</span>
+                    <span id="loaded-percentage">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="preloader-progress"></div>
+                </div>
+            </div>
+            
+            <!-- Message -->
+            <div class="preloader-message" id="preloader-message">
+                Loading Quantum Education Interface...
+            </div>
+            
+            <!-- Tech Stack -->
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <span>HTML/CSS/JS</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-cube"></i>
+                    </div>
+                    <span>Web3</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <span>AI</span>
+                </div>
+                <div class="tech-item">
+                    <div class="tech-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <span>EdTech</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Preloader functionality
+        let progress = 0;
+        let progressInterval;
+        let isPaused = false;
+        let currentTheme = 0;
+        let currentLogo = 0;
+        
+        const themes = [
+            { 
+                name: "Default",
+                background: "linear-gradient(135deg, #0f172a 0%, #1e293b 100%)",
+                primary: "#2563eb",
+                secondary: "#7c3aed",
+                success: "#10b981",
+                warning: "#f59e0b"
+            },
+            { 
+                name: "Ocean",
+                background: "linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%)",
+                primary: "#0ea5e9",
+                secondary: "#06b6d4",
+                success: "#14b8a6",
+                warning: "#f59e0b"
+            },
+            { 
+                name: "Forest",
+                background: "linear-gradient(135deg, #052e16 0%, #166534 100%)",
+                primary: "#16a34a",
+                secondary: "#22c55e",
+                success: "#22c55e",
+                warning: "#eab308"
+            },
+            { 
+                name: "Sunset",
+                background: "linear-gradient(135deg, #7c2d12 0%, #dc2626 100%)",
+                primary: "#ea580c",
+                secondary: "#dc2626",
+                success: "#16a34a",
+                warning: "#eab308"
+            }
+        ];
+        
+        const logos = [
+            { icon: "5", title: "5IRE", subtitle: "BLOCKCHAIN ECOSYSTEM" },
+            { icon: "L", title: "LEGACY", subtitle: "LEARNING TRAIL" },
+            { icon: "E", title: "EDTECH", subtitle: "REVOLUTION" },
+            { icon: "W", title: "WEB3", subtitle: "EDUCATION" }
+        ];
+        
+        const messages = [
+            "Initializing Quantum Education Interface...",
+            "Loading Neural Learning Matrix...",
+            "Synchronizing Blockchain Modules...",
+            "Calibrating Adaptive AI Algorithms...",
+            "Optimizing Interactive Environments...",
+            "Finalizing Legacy Learning Trail...",
+            "Ready to Transform Education!"
+        ];
+        
+        const modules = [
+            "Quantum Processing Core...",
+            "Neural Network Initialization...",
+            "Blockchain Integration...",
+            "AI Mentor Systems...",
+            "Interactive Code Engine...",
+            "Gamification Protocols...",
+            "All Systems Operational"
+        ];
+        
+        function startPreloader() {
+            const preloader = document.getElementById('preloader');
+            const progressBar = document.getElementById('preloader-progress');
+            const messageElement = document.getElementById('preloader-message');
+            const modulesElement = document.getElementById('loaded-modules');
+            const percentageElement = document.getElementById('loaded-percentage');
+            
+            progress = 0;
+            
+            progressInterval = setInterval(() => {
+                if (isPaused) return;
+                
+                // Increment progress with variable speed for realism
+                if (progress < 20) {
+                    progress += Math.random() * 3;
+                } else if (progress < 60) {
+                    progress += Math.random() * 5;
+                } else if (progress < 90) {
+                    progress += Math.random() * 2;
+                } else {
+                    progress += Math.random() * 0.5;
+                }
+                
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(progressInterval);
+                    
+                    // Final message before fading out
+                    messageElement.textContent = messages[6];
+                    modulesElement.textContent = modules[6];
+                    percentageElement.textContent = "100%";
+                    
+                    // Add celebration effect
+                    progressBar.style.background = "linear-gradient(90deg, #10b981, #2563eb, #7c3aed)";
+                    
+                    // Fade out preloader after a brief delay
+                    setTimeout(() => {
+                        preloader.classList.add('fade-out');
+                        
+                        // Remove preloader from DOM after fade out completes
+                        setTimeout(() => {
+                            preloader.style.display = 'none';
+                        }, 1200);
+                    }, 1500);
+                } else {
+                    // Update progress bar
+                    progressBar.style.width = `${progress}%`;
+                    
+                    // Update percentage
+                    percentageElement.textContent = `${Math.round(progress)}%`;
+                    
+                    // Update messages based on progress
+                    if (progress < 15) {
+                        messageElement.textContent = messages[0];
+                        modulesElement.textContent = modules[0];
+                    } else if (progress < 30) {
+                        messageElement.textContent = messages[1];
+                        modulesElement.textContent = modules[1];
+                    } else if (progress < 45) {
+                        messageElement.textContent = messages[2];
+                        modulesElement.textContent = modules[2];
+                    } else if (progress < 60) {
+                        messageElement.textContent = messages[3];
+                        modulesElement.textContent = modules[3];
+                    } else if (progress < 75) {
+                        messageElement.textContent = messages[4];
+                        modulesElement.textContent = modules[4];
+                    } else if (progress < 90) {
+                        messageElement.textContent = messages[5];
+                        modulesElement.textContent = modules[5];
+                    }
+                }
+            }, 40);
+        }
+        
+        function resetPreloader() {
+            const preloader = document.getElementById('preloader');
+            const progressBar = document.getElementById('preloader-progress');
+            const messageElement = document.getElementById('preloader-message');
+            const modulesElement = document.getElementById('loaded-modules');
+            const percentageElement = document.getElementById('loaded-percentage');
+            
+            // Reset UI
+            preloader.classList.remove('fade-out');
+            preloader.style.display = 'flex';
+            progressBar.style.width = '0%';
+            progressBar.style.background = "linear-gradient(90deg, #2563eb, #7c3aed, #10b981)";
+            messageElement.textContent = messages[0];
+            modulesElement.textContent = modules[0];
+            percentageElement.textContent = "0%";
+            
+            // Clear any existing interval
+            if (progressInterval) {
+                clearInterval(progressInterval);
+            }
+            
+            // Restart the preloader
+            startPreloader();
+        }
+        
+        function togglePausePreloader() {
+            isPaused = !isPaused;
+            const pauseBtn = document.getElementById('pausePreloader');
+            pauseBtn.textContent = isPaused ? 'Resume' : 'Pause';
+        }
+        
+        function changeTheme() {
+            currentTheme = (currentTheme + 1) % themes.length;
+            const theme = themes[currentTheme];
+            
+            // Update CSS variables
+            document.documentElement.style.setProperty('--primary', theme.primary);
+            document.documentElement.style.setProperty('--secondary', theme.secondary);
+            
+            // Update background
+            document.body.style.background = theme.background;
+            
+            // Update progress bar
+            const progressBar = document.getElementById('preloader-progress');
+            progressBar.style.background = `linear-gradient(90deg, ${theme.primary}, ${theme.secondary}, ${theme.success})`;
+            
+            // Update orb rings
+            document.querySelector('.ring-1').style.borderColor = theme.primary;
+            document.querySelector('.ring-2').style.borderColor = theme.secondary;
+            document.querySelector('.ring-3').style.borderColor = theme.success;
+            
+            // Update particles
+            document.querySelector('.particle-1').style.background = theme.primary;
+            document.querySelector('.particle-2').style.background = theme.secondary;
+            document.querySelector('.particle-3').style.background = theme.success;
+            document.querySelector('.particle-4').style.background = theme.warning;
+            
+            // Update floating particles
+            document.querySelectorAll('.floating-particles .particle').forEach((particle, index) => {
+                const colors = [theme.primary, theme.secondary, theme.success, theme.warning, theme.danger];
+                particle.style.background = `rgba(${hexToRgb(colors[index % colors.length])}, 0.6)`;
+            });
+            
+            // Update logo icon
+            const logoIcon = document.getElementById('logoIcon');
+            logoIcon.style.background = `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`;
+        }
+        
+        function changeLogo() {
+            currentLogo = (currentLogo + 1) % logos.length;
+            const logo = logos[currentLogo];
+            
+            document.getElementById('logoText').textContent = logo.icon;
+            document.getElementById('orbText').textContent = logo.icon;
+            document.getElementById('logoTitle').textContent = logo.title;
+            document.getElementById('logoSubtitle').textContent = logo.subtitle;
+        }
+        
+        // Helper function to convert hex to rgb
+        function hexToRgb(hex) {
+            const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
+            return result ? 
+                `${parseInt(result[1], 16)}, ${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}` 
+                : null;
+        }
+        
+        // Initialize event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Start the preloader
+            startPreloader();
+            
+            // Control panel event listeners
+            document.getElementById('resetPreloader').addEventListener('click', resetPreloader);
+            document.getElementById('pausePreloader').addEventListener('click', togglePausePreloader);
+            document.getElementById('changeTheme').addEventListener('click', changeTheme);
+            document.getElementById('changeLogo').addEventListener('click', changeLogo);
+        });
+
+        // Identify the current page uniquely (you can use pathname or title)
+const pageKey = "preloaderShown_" + window.location.pathname;
+
+// Load Once
+// Check if this specific page preloader has already been shown
+if (sessionStorage.getItem(pageKey)) {
+  // Hide preloader immediately
+  document.getElementById("preloader").style.display = "none";
+} else {
+  // Mark this page as shown once it finishes loading
+  setTimeout(() => {
+    document.getElementById("preloader").style.opacity = "0";
+    document.getElementById("preloader").style.pointerEvents = "none";
+    setTimeout(() => {
+      document.getElementById("preloader").style.display = "none";
+      sessionStorage.setItem(pageKey, "true");
+    }, 2000); // fade out
+  }, 3000); // initial delay
+}
+
+
+    </script>
+
+     <!-- Preload End -->
+    <!-- Home Button -->
+<a href="../index.html#lastSection" class="home-icon" >
+    <i class="fas fa-home"></i>
+</a>
+
+<style>
+:root {
+  --primary: #2563eb;
+  --secondary: #7c3aed;
+  --success: #10b981;
+}
+
+.home-icon {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 1000;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
+
+.home-icon i {
+    color: white;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.home-icon:hover {
+    transform: scale(1.2) rotate(15deg);
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.6), 0 0 40px rgba(124, 58, 237, 0.4);
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+}
+
+.home-icon:hover i {
+    color: var(--success);
+}
+</style>
+
+<script>
+  // Set the section dynamically based on localStorage
+  const homeBtn = document.getElementById('homeBtn');
+  const lastSection = localStorage.getItem('lastSection');
+
+  if(lastSection){
+      homeBtn.href = `./index.html#${lastSection}`;
+  }
+
+  // Optional: store section when user clicks any link from homepage
+  document.querySelectorAll('a[data-section]').forEach(link => {
+      link.addEventListener('click', () => {
+          const section = link.getAttribute('data-section');
+          if(section) localStorage.setItem('lastSection', section);
+      });
+  });
+</script>
+
+    <!-- Header -->
+    <header class="py-12 px-4 sm:px-8 relative overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 right-0 w-64 h-64 bg-purple-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-20 animate-float"></div>
+            <div class="absolute top-40 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-30 animate-float animation-delay-2000"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex justify-center mb-6">
+                <div class="bg-gradient-to-r from-primary to-secondary p-1 rounded-full">
+                    <div class="bg-dark rounded-full px-6 py-2">
+                        <span class="text-sm font-semibold text-light">LEGACY LEARNING TRAIL: MODULE 2</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1">
+                    <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6 header-glow">
+                        <span class="text-light">Unit 3:</span> 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">CSS Fundamentals</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-300 mb-8">
+                        Master the art of styling web pages with CSS. Learn selectors, properties, the box model, layout techniques, and responsive design principles.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button class="glow-btn px-6 py-3 rounded-full font-semibold flex items-center">
+                            <i class="fas fa-play mr-2"></i> Start Learning
+                        </button>
+                        <button class="px-6 py-3 rounded-full font-semibold border border-slate-600 hover:border-primary flex items-center">
+                            <i class="fas fa-download mr-2"></i> Download Resources
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-xl opacity-20"></div>
+                        <div class="card-gradient p-8 rounded-2xl relative">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-paint-brush text-5xl text-primary mb-4"></i>
+                                <h3 class="text-2xl font-bold">Your Learning Progress</h3>
+                            </div>
+                            
+                            <div class="mb-6">
+                                <div class="flex justify-between text-sm text-slate-400 mb-2">
+                                    <span>Module Completion</span>
+                                    <span>50%</span>
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill" style="width: 50%"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="text-center p-3 rounded-xl bg-slate-800">
+                                    <div class="text-2xl font-bold text-primary">3</div>
+                                    <div class="text-sm text-slate-400">Topics</div>
+                                </div>
+                                <div class="text-center p-3 rounded-xl bg-slate-800">
+                                    <div class="text-2xl font-bold text-secondary">6</div>
+                                    <div class="text-sm text-slate-400">Activities</div>
+                                </div>
+                                <div class="text-center p-3 rounded-xl bg-slate-800">
+                                    <div class="text-2xl font-bold text-success">2</div>
+                                    <div class="text-sm text-slate-400">Projects</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 sm:px-8 py-12">
+        <!-- Topics Navigation -->
+        <div class="flex flex-wrap gap-4 mb-12">
+            <button class="px-6 py-3 rounded-full bg-primary font-semibold">Selectors & Properties</button>
+            <button class="px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 font-semibold">Box Model</button>
+            <button class="px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 font-semibold">Layout Techniques</button>
+            <button class="px-6 py-3 rounded-full bg-slate-800 hover:bg-slate-700 font-semibold">Responsive Design</button>
+        </div>
+        
+        <!-- Topic 1: Selectors, Properties & Values -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-xl font-bold">1</div>
+                <h2 class="text-3xl font-heading font-bold">CSS Selectors, Properties & Values</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="card-gradient p-8">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-crosshairs text-primary mr-3"></i>
+                        CSS Selectors
+                    </h3>
+                    
+                    <p class="text-slate-300 mb-6">
+                        Selectors target HTML elements to apply styles. Mastering selectors is key to efficient CSS.
+                    </p>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-bold mb-3">Basic Selectors</h4>
+                        <div class="selector-demo">
+                            <div class="selector-demo-element bg-blue-500">Element Selector (div)</div>
+                            <div class="selector-demo-element bg-purple-500" id="demo-id">ID Selector (#demo-id)</div>
+                            <div class="selector-demo-element bg-green-500 demo-class">Class Selector (.demo-class)</div>
+                        </div>
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-blue-400">/* Element selector */</span>
+<span class="text-yellow-400">div</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#3b82f6</span>;
+}
+
+<span class="text-blue-400">/* ID selector */</span>
+<span class="text-yellow-400">#demo-id</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#7c3aed</span>;
+}
+
+<span class="text-blue-400">/* Class selector */</span>
+<span class="text-yellow-400">.demo-class</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#10b981</span>;
+}</pre>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-3">Combinators & Pseudo-classes</h4>
+                        <div class="selector-demo">
+                            <div class="flex gap-4">
+                                <div class="selector-demo-element bg-slate-700">Adjacent Sibling (+)</div>
+                                <div class="selector-demo-element bg-orange-500">Selected</div>
+                            </div>
+                            <div class="selector-demo-element bg-slate-700 hover:bg-pink-500 transition-all">Hover State (:hover)</div>
+                            <div class="selector-demo-element bg-slate-700 first:bg-yellow-500">First Child (:first-child)</div>
+                        </div>
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-blue-400">/* Adjacent sibling selector */</span>
+<span class="text-yellow-400">div + div</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#f59e0b</span>;
+}
+
+<span class="text-blue-400">/* Hover pseudo-class */</span>
+<span class="text-yellow-400">div:hover</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#ec4899</span>;
+}
+
+<span class="text-blue-400">/* First child pseudo-class */</span>
+<span class="text-yellow-400">div:first-child</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#eab308</span>;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-gradient p-8">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-sliders-h text-secondary mr-3"></i>
+                        Properties & Values
+                    </h3>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-bold mb-3">Common CSS Properties</h4>
+                        
+                        <div class="css-property">
+                            <div class="font-mono text-sm text-slate-300 mb-1">color: <span class="text-green-400">#ffffff</span>;</div>
+                            <p class="text-slate-400">Sets text color. Accepts color names, HEX, RGB, HSL values.</p>
+                        </div>
+                        
+                        <div class="css-property">
+                            <div class="font-mono text-sm text-slate-300 mb-1">font-size: <span class="text-green-400">1.2rem</span>;</div>
+                            <p class="text-slate-400">Sets text size. Use px, em, rem, or % values.</p>
+                        </div>
+                        
+                        <div class="css-property">
+                            <div class="font-mono text-sm text-slate-300 mb-1">margin: <span class="text-green-400">10px 20px</span>;</div>
+                            <p class="text-slate-400">Sets outer spacing. Shorthand for margin-top, right, bottom, left.</p>
+                        </div>
+                        
+                        <div class="css-property">
+                            <div class="font-mono text-sm text-slate-300 mb-1">padding: <span class="text-green-400">1rem 2rem</span>;</div>
+                            <p class="text-slate-400">Sets inner spacing. Similar shorthand as margin.</p>
+                        </div>
+                        
+                        <div class="css-property">
+                            <div class="font-mono text-sm text-slate-300 mb-1">border: <span class="text-green-400">2px solid #3b82f6</span>;</div>
+                            <p class="text-slate-400">Sets border properties. Combines width, style, and color.</p>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-3">CSS Specificity</h4>
+                        <p class="text-slate-300 mb-4">
+                            Specificity determines which CSS rule applies when multiple rules target the same element.
+                        </p>
+                        
+                        <div class="bg-slate-800 rounded-lg p-4 mb-4">
+                            <div class="flex justify-between mb-2">
+                                <span class="text-slate-300">Inline Styles</span>
+                                <span class="font-bold text-primary">1000</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-slate-300">ID Selectors</span>
+                                <span class="font-bold text-primary">100</span>
+                            </div>
+                            <div class="flex justify-between mb-2">
+                                <span class="text-slate-300">Class/Pseudo-class Selectors</span>
+                                <span class="font-bold text-primary">10</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-slate-300">Element/Pseudo-element Selectors</span>
+                                <span class="font-bold text-primary">1</span>
+                            </div>
+                        </div>
+                        
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-blue-400">/* Specificity: 1 */</span>
+<span class="text-yellow-400">div</span> { <span class="text-green-400">color</span>: <span class="text-red-400">blue</span>; }
+
+<span class="text-blue-400">/* Specificity: 10 */</span>
+<span class="text-yellow-400">.container</span> { <span class="text-green-400">color</span>: <span class="text-red-400">red</span>; }
+
+<span class="text-blue-400">/* Specificity: 100 */</span>
+<span class="text-yellow-400">#main-content</span> { <span class="text-green-400">color</span>: <span class="text-red-400">green</span>; }</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Topic 2: Box Model & Layout -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-full bg-secondary flex items-center justify-center text-xl font-bold">2</div>
+                <h2 class="text-3xl font-heading font-bold">Box Model & Layout Techniques</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="card-gradient p-8">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-cube text-warning mr-3"></i>
+                        Understanding the Box Model
+                    </h3>
+                    
+                    <div class="box-model-demo mb-6">
+                        <div class="text-sm text-slate-400 mb-2">Margin</div>
+                        <div style="background: rgba(100, 116, 139, 0.3); padding: 30px; border-radius: 6px;">
+                            <div class="text-sm text-slate-400 mb-2">Border</div>
+                            <div style="background: rgba(124, 58, 237, 0.3); padding: 20px; border-radius: 4px;">
+                                <div class="text-sm text-slate-400 mb-2">Padding</div>
+                                <div class="box-model-element">
+                                    Content Area
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-bold mb-3">Box Model Properties</h4>
+                        <ul class="list-disc list-inside pl-4 text-slate-300">
+                            <li><span class="font-bold">Content</span>: The actual content of the element</li>
+                            <li><span class="font-bold">Padding</span>: Space between content and border</li>
+                            <li><span class="font-bold">Border</span>: Surrounds the padding and content</li>
+                            <li><span class="font-bold">Margin</span>: Space outside the border</li>
+                        </ul>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-3">Box Sizing</h4>
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-blue-400">/* Default box model */</span>
+<span class="text-yellow-400">.default-box</span> {
+  <span class="text-green-400">width</span>: <span class="text-red-400">300px</span>;
+  <span class="text-green-400">padding</span>: <span class="text-red-400">20px</span>;
+  <span class="text-green-400">border</span>: <span class="text-red-400">5px solid #3b82f6</span>;
+  <span class="text-green-400">margin</span>: <span class="text-red-400">10px</span>;
+  <span class="text-green-400">box-sizing</span>: <span class="text-red-400">content-box</span>; <span class="text-blue-400">/* Default value */</span>
+}
+
+<span class="text-blue-400">/* Border-box model */</span>
+<span class="text-yellow-400">.border-box</span> {
+  <span class="text-green-400">width</span>: <span class="text-red-400">300px</span>;
+  <span class="text-green-400">padding</span>: <span class="text-red-400">20px</span>;
+  <span class="text-green-400">border</span>: <span class="text-red-400">5px solid #7c3aed</span>;
+  <span class="text-green-400">margin</span>: <span class="text-red-400">10px</span>;
+  <span class="text-green-400">box-sizing</span>: <span class="text-red-400">border-box</span>;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-gradient p-8">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-th text-success mr-3"></i>
+                        Layout Techniques
+                    </h3>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-bold mb-3">Flexbox Layout</h4>
+                        <div class="flex-demo">
+                            <div class="flex-item">Item 1</div>
+                            <div class="flex-item">Item 2</div>
+                            <div class="flex-item">Item 3</div>
+                        </div>
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-yellow-400">.container</span> {
+  <span class="text-green-400">display</span>: <span class="text-red-400">flex</span>;
+  <span class="text-green-400">justify-content</span>: <span class="text-red-400">space-between</span>;
+  <span class="text-green-400">align-items</span>: <span class="text-red-400">center</span>;
+  <span class="text-green-400">gap</span>: <span class="text-red-400">15px</span>;
+}
+
+<span class="text-yellow-400">.item</span> {
+  <span class="text-green-400">flex</span>: <span class="text-red-400">1</span>;
+}</pre>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-3">CSS Grid Layout</h4>
+                        <div class="grid-demo">
+                            <div class="grid-item">Item 1</div>
+                            <div class="grid-item">Item 2</div>
+                            <div class="grid-item">Item 3</div>
+                            <div class="grid-item">Item 4</div>
+                            <div class="grid-item">Item 5</div>
+                            <div class="grid-item">Item 6</div>
+                        </div>
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-yellow-400">.container</span> {
+  <span class="text-green-400">display</span>: <span class="text-red-400">grid</span>;
+  <span class="text-green-400">grid-template-columns</span>: <span class="text-red-400">repeat(3, 1fr)</span>;
+  <span class="text-green-400">gap</span>: <span class="text-red-400">15px</span>;
+}
+
+<span class="text-yellow-400">.item</span> {
+  <span class="text-green-400">padding</span>: <span class="text-red-400">20px</span>;
+  <span class="text-green-400">text-align</span>: <span class="text-red-400">center</span>;
+}</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Topic 3: Responsive Design -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-full bg-purple-500 flex items-center justify-center text-xl font-bold">3</div>
+                <h2 class="text-3xl font-heading font-bold">Responsive Design Principles</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+                <div class="card-gradient p-8">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-mobile-alt text-info mr-3"></i>
+                        Responsive Fundamentals
+                    </h3>
+                    
+                    <p class="text-slate-300 mb-6">
+                        Responsive design ensures your website looks great on all devices - from mobile phones to desktop monitors.
+                    </p>
+                    
+                    <div class="responsive-demo mb-6">
+                        <div class="device-mockup">
+                            <div class="device-screen">
+                                <div class="p-4">
+                                    <div class="bg-blue-500 text-white p-4 mb-4 rounded">Header</div>
+                                    <div class="grid grid-cols-1 gap-4">
+                                        <div class="bg-purple-500 text-white p-4 rounded">Content 1</div>
+                                        <div class="bg-green-500 text-white p-4 rounded">Content 2</div>
+                                        <div class="bg-yellow-500 text-white p-4 rounded">Content 3</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-3">Viewport Meta Tag</h4>
+                        <div class="code-block p-6">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-blue-400">&lt;!-- Essential for responsive design --&gt;</span>
+<span class="text-yellow-400">&lt;meta</span> <span class="text-green-400">name</span>=<span class="text-red-400">"viewport"</span> <span class="text-green-400">content</span>=<span class="text-red-400">"width=device-width, initial-scale=1.0"</span><span class="text-yellow-400">&gt;</span></pre>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-gradient p-8">
+                    <h3 class="text-2xl font-bold mb-4 flex items-center">
+                        <i class="fas fa-ruler-combined text-warning mr-3"></i>
+                        Media Queries
+                    </h3>
+                    
+                    <div class="mb-8">
+                        <h4 class="text-lg font-bold mb-3">Breakpoints</h4>
+                        <p class="text-slate-300 mb-4">
+                            Media queries apply CSS rules based on device characteristics, most commonly viewport width.
+                        </p>
+                        
+                        <div class="media-query-editor mb-4">
+                            <pre class="text-sm overflow-x-auto">
+<span class="text-blue-400">/* Mobile-first approach */</span>
+<span class="text-yellow-400">.container</span> {
+  <span class="text-green-400">padding</span>: <span class="text-red-400">10px</span>;
+}
+
+<span class="text-blue-400">/* Tablet styles */</span>
+<span class="text-purple-400">@media</span> (<span class="text-green-400">min-width</span>: <span class="text-red-400">768px</span>) {
+  <span class="text-yellow-400">.container</span> {
+    <span class="text-green-400">padding</span>: <span class="text-red-400">20px</span>;
+    <span class="text-green-400">max-width</span>: <span class="text-red-400">720px</span>;
+  }
+}
+
+<span class="text-blue-400">/* Desktop styles */</span>
+<span class="text-purple-400">@media</span> (<span class="text-green-400">min-width</span>: <span class="text-red-400">1024px</span>) {
+  <span class="text-yellow-400">.container</span> {
+    <span class="text-green-400">padding</span>: <span class="text-red-400">30px</span>;
+    <span class="text-green-400">max-width</span>: <span class="text-red-400">960px</span>;
+  }
+}</pre>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <h4 class="text-lg font-bold mb-3">Responsive Units</h4>
+                        <ul class="list-disc list-inside pl-4 text-slate-300 mb-4">
+                            <li><span class="font-bold">%</span>: Percentage of parent element</li>
+                            <li><span class="font-bold">vw/vh</span>: Percentage of viewport width/height</li>
+                            <li><span class="font-bold">rem</span>: Relative to root font size (recommended)</li>
+                            <li><span class="font-bold">em</span>: Relative to parent font size</li>
+                            <li><span class="font-bold">ch</span>: Width of the "0" character</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Activity -->
+            <div class="card-gradient p-8">
+                <h3 class="text-2xl font-bold mb-6">Activity: Create a Responsive Card</h3>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-slate-300 mb-6">
+                            Build a responsive card component that:
+                        </p>
+                        
+                        <ul class="list-disc list-inside pl-4 text-slate-300 mb-6">
+                            <li>Has a fixed width on mobile</li>
+                            <li>Becomes two columns on tablets</li>
+                            <li>Becomes four columns on desktops</li>
+                            <li>Uses relative units for padding and margins</li>
+                            <li>Includes an image that scales appropriately</li>
+                        </ul>
+                        
+                        <button class="glow-btn px-6 py-3 rounded-lg font-semibold">
+                            <i class="fas fa-laptop-code mr-2"></i> Build Responsive Card
+                        </button>
+                    </div>
+                    
+                    <div class="code-block p-6">
+                        <pre class="text-sm overflow-x-auto">
+<span class="text-yellow-400">.card</span> {
+  <span class="text-green-400">background</span>: <span class="text-red-400">#1e293b</span>;
+  <span class="text-green-400">border-radius</span>: <span class="text-red-400">12px</span>;
+  <span class="text-green-400">overflow</span>: <span class="text-red-400">hidden</span>;
+  <span class="text-green-400">margin</span>: <span class="text-red-400">1rem</span>;
+  <span class="text-green-400">box-shadow</span>: <span class="text-red-400">0 4px 8px rgba(0,0,0,0.1)</span>;
+}
+
+<span class="text-yellow-400">.card img</span> {
+  <span class="text-green-400">width</span>: <span class="text-red-400">100%</span>;
+  <span class="text-green-400">height</span>: <span class="text-red-400">200px</span>;
+  <span class="text-green-400">object-fit</span>: <span class="text-red-400">cover</span>;
+}
+
+<span class="text-blue-400">/* Tablet */</span>
+<span class="text-purple-400">@media</span> (<span class="text-green-400">min-width</span>: <span class="text-red-400">768px</span>) {
+  <span class="text-yellow-400">.card</span> {
+    <span class="text-green-400">flex</span>: <span class="text-red-400">0 0 calc(50% - 2rem)</span>;
+  }
+}
+
+<span class="text-blue-400">/* Desktop */</span>
+<span class="text-purple-400">@media</span> (<span class="text-green-400">min-width</span>: <span class="text-red-400">1024px</span>) {
+  <span class="text-yellow-400">.card</span> {
+    <span class="text-green-400">flex</span>: <span class="text-red-400">0 0 calc(25% - 2rem)</span>;
+  }
+}</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Final Project -->
+        <section class="mb-16">
+            <div class="card-gradient p-8">
+                <h2 class="text-3xl font-heading font-bold text-center mb-6">Final Project: Responsive Portfolio Website</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                    <div>
+                        <p class="text-xl text-slate-300 mb-6">
+                            Apply all CSS fundamentals to create a responsive portfolio website:
+                        </p>
+                        
+                        <ul class="list-disc list-inside pl-4 text-slate-300 mb-8 space-y-3">
+                            <li>Mobile-first responsive design</li>
+                            <li>Flexbox or Grid layout for main structure</li>
+                            <li>Advanced CSS selectors for styling</li>
+                            <li>Proper box model implementation</li>
+                            <li>Responsive typography and images</li>
+                            <li>CSS transitions for interactive elements</li>
+                        </ul>
+                        
+                        <div class="text-center">
+                            <button class="glow-btn px-8 py-4 rounded-full font-semibold text-lg">
+                                <i class="fas fa-rocket mr-3"></i> Start Portfolio Project
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="flex justify-center">
+                        <div class="relative">
+                            <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-xl opacity-20"></div>
+                            <div class="bg-slate-800 rounded-2xl p-6 relative">
+                                <div class="flex mb-4">
+                                    <div class="w-3 h-3 bg-red-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-yellow-500 rounded-full mr-2"></div>
+                                    <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                                </div>
+                                <div class="bg-gradient-to-br from-blue-900 to-purple-900 rounded-lg p-6">
+                                    <div class="flex flex-col md:flex-row items-center mb-6">
+                                        <div class="bg-gray-200 border-2 border-dashed rounded-full w-16 h-16 mb-4 md:mb-0 md:mr-4"></div>
+                                        <div>
+                                            <h3 class="text-xl font-bold">Developer Name</h3>
+                                            <p class="text-slate-400">Frontend Developer</p>
+                                        </div>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-4 mb-6">
+                                        <div class="bg-blue-500 aspect-square rounded flex items-center justify-center">
+                                            <i class="fas fa-code text-2xl"></i>
+                                        </div>
+                                        <div class="bg-purple-500 aspect-square rounded flex items-center justify-center">
+                                            <i class="fas fa-paint-brush text-2xl"></i>
+                                        </div>
+                                        <div class="bg-green-500 aspect-square rounded flex items-center justify-center">
+                                            <i class="fas fa-mobile-alt text-2xl"></i>
+                                        </div>
+                                    </div>
+                                    <div class="bg-slate-700 rounded-lg p-4 mb-4">
+                                        <div class="text-center font-bold mb-2">Projects</div>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <div class="bg-blue-400 aspect-square rounded"></div>
+                                            <div class="bg-purple-400 aspect-square rounded"></div>
+                                            <div class="bg-green-400 aspect-square rounded"></div>
+                                        </div>
+                                    </div>
+                                    <div class="bg-primary rounded-lg py-2 text-center font-bold">
+                                        Contact Me
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quiz Challenge Section - Add this anywhere in your unit -->
+<section class="py-16 relative overflow-hidden" id="quiz-challenge">
+    <!-- Animated background elements -->
+    <div class="absolute top-0 left-0 w-full h-full z-0 opacity-10">
+        <div class="absolute top-10 left-10 w-20 h-20 bg-primary rounded-full blur-xl animate-pulse"></div>
+        <div class="absolute bottom-20 right-20 w-32 h-32 bg-secondary rounded-full blur-xl animate-pulse" style="animation-delay: 1s"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-40 h-40 bg-warning rounded-full blur-xl animate-pulse" style="animation-delay: 2s"></div>
+    </div>
+    
+    <div class="max-w-4xl mx-auto text-center relative z-10" id="Quize">
+        <div class="mb-8">
+            <!-- Animated icon -->
+            <div class="relative inline-block mb-6">
+                <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-full blur-lg opacity-70 animate-pulse"></div>
+                <div class="relative bg-dark rounded-full p-6 border-2 border-primary/30">
+                    <i class="fas fa-brain text-4xl text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary"></i>
+                </div>
+            </div>
+            
+            <h2 class="text-4xl font-heading font-bold mb-4 header-glow">Ready for a Challenge?</h2>
+            <p class="text-xl text-slate-300 mb-6 max-w-2xl mx-auto">Test your knowledge and unlock your coding potential with this interactive quiz!</p>
+            
+            <!-- Progress indicators -->
+            <div class="flex flex-wrap justify-center gap-6 mb-8" id="Quize" >
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 border border-slate-700/50 hover:border-primary/50 transition-all duration-300">
+                    <i class="fas fa-bolt text-warning text-2xl mb-2"></i>
+                    <p class="font-semibold">Quick & Fun</p>
+                    <p class="text-sm text-slate-400 mt-1">25 minutes</p>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 border border-slate-700/50 hover:border-primary/50 transition-all duration-300">
+                    <i class="fas fa-puzzle-piece text-info text-2xl mb-2"></i>
+                    <p class="font-semibold">40 Questions</p>
+                    <p class="text-sm text-slate-400 mt-1">Interactive format</p>
+                </div>
+                <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-4 border border-slate-700/50 hover:border-primary/50 transition-all duration-300">
+                    <i class="fas fa-trophy text-success text-2xl mb-2"></i>
+                    <p class="font-semibold">Earn Badges</p>
+                    <p class="text-sm text-slate-400 mt-1">Show your skills</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main quiz button with amazing effects -->
+        <div class="relative inline-block group" >
+            <!-- Outer glow effect -->
+            <div class="absolute -inset-4 bg-gradient-to-r from-primary to-secondary rounded-2xl blur-xl opacity-70 group-hover:opacity-100 transition-all duration-500 animate-pulse"></div>
+            
+            <!-- Button with gradient and hover effects -->
+            <button id="quiz-challenge-btn" class="relative glow-btn px-10 py-5 rounded-2xl font-bold text-xl flex items-center justify-center overflow-hidden transform transition-all duration-300 group-hover:scale-105">
+                <!-- Animated background -->
+                <div class="absolute inset-0 bg-gradient-to-r from-primary to-secondary"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-secondary to-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                
+                <!-- Button content -->
+                <span class="relative z-10 flex items-center">
+                    <i class="fas fa-rocket mr-3 text-light animate-bounce" style="animation-duration: 2s"></i>
+                    Launch Quiz Challenge
+                    <i class="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform duration-300"></i>
+                </span>
+                
+                <!-- Sparkle effects -->
+                <div class="absolute top-0 left-0 w-full h-full overflow-hidden opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                    <div class="absolute top-1/4 left-1/4 w-2 h-2 bg-white rounded-full animate-ping"></div>
+                    <div class="absolute top-3/4 right-1/4 w-2 h-2 bg-white rounded-full animate-ping" style="animation-delay: 0.5s"></div>
+                </div>
+            </button>
+        </div>
+        
+        <!-- Additional info -->
+        <div class="mt-8 text-slate-400 flex items-center justify-center">
+            <i class="fas fa-shield-alt text-primary mr-2"></i>
+            <p>Your progress is automatically saved - pick up where you left off!</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* Quiz Section Specific Styles */
+    #quiz-challenge {
+        background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.1) 0%, rgba(15, 23, 42, 0) 70%);
+    }
+    
+    #quiz-challenge-btn {
+        box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.1);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    #quiz-challenge-btn:hover {
+        box-shadow: 0 15px 40px rgba(37, 99, 235, 0.6), 0 0 20px rgba(124, 58, 237, 0.4);
+    }
+    
+    /* Floating animation for the section */
+    @keyframes float {
+        0%, 100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    #quiz-challenge {
+        animation: float 8s ease-in-out infinite;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const quizButton = document.getElementById('quiz-challenge-btn');
+        
+        quizButton.addEventListener('click', function() {
+            // Add a click effect
+            this.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                this.style.transform = '';
+            }, 150);
+            
+            // Store the current section for returning
+            localStorage.setItem('lastSection', 'quiz-challenge');
+            
+            // Get the current unit name from the page
+            const unitTitle = document.querySelector('h1 span:last-child')?.textContent || 
+                             document.querySelector('h1')?.textContent || 'Current Unit';
+            
+            // Store the unit name for the quiz page
+            localStorage.setItem('currentUnit', unitTitle);
+            
+            // Add a loading state to the button
+            const originalText = quizButton.innerHTML;
+            quizButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i> Launching...';
+            quizButton.disabled = true;
+            
+            // Redirect to quiz page after a brief delay for effect
+            setTimeout(() => {
+                window.location.href = 'Quize/unit3.html'; // Replace with your actual quiz page URL
+            }, 100);
+        });
+        
+        // Check if returning from quiz and show welcome back message
+        if (localStorage.getItem('returningFromQuiz') === 'true') {
+            // Create a welcome back notification
+            const notification = document.createElement('div');
+            notification.className = 'fixed top-4 right-4 bg-gradient-to-r from-success to-green-500 text-white p-4 rounded-xl shadow-xl z-50 flex items-center animate__animated animate__bounceInRight';
+            notification.innerHTML = `
+                <div class="flex items-center">
+                    <i class="fas fa-check-circle mr-3 text-xl"></i>
+                    <div>
+                        <p class="font-semibold">Welcome back!</p>
+                        <p class="text-sm opacity-90">Ready to continue your learning journey?</p>
+                    </div>
+                </div>
+                <button class="ml-4 text-white opacity-70 hover:opacity-100" id="closeNotification">
+                    <i class="fas fa-times"></i>
+                </button>
+            `;
+            document.body.appendChild(notification);
+            
+            // Close notification button
+            document.getElementById('closeNotification').addEventListener('click', function() {
+                notification.remove();
+            });
+            
+            // Remove notification after 5 seconds
+            setTimeout(() => {
+                if (notification.parentNode) {
+                    notification.classList.add('animate__animated', 'animate__bounceOutRight');
+                    setTimeout(() => {
+                        if (notification.parentNode) notification.remove();
+                    }, 500);
+                }
+            }, 5000);
+            
+            // Clear the flag
+            localStorage.removeItem('returningFromQuiz');
+        }
+    });
+</script>
+        
+        <!-- Next Steps -->
+        <section class="text-center py-12">
+            <h2 class="text-3xl md:text-4xl font-heading font-bold mb-6">
+                Mastered CSS Fundamentals?
+            </h2>
+            
+            <p class="text-xl text-slate-300 max-w-2xl mx-auto mb-10">
+                Continue your journey to become a complete frontend developer with JavaScript Fundamentals.
+            </p>
+            
+            <!-- <button class="glow-btn px-8 py-4 rounded-full font-semibold text-lg flex items-center mx-auto">
+                <i class="fas fa-arrow-right mr-3"></i> Continue to Module 3: JavaScript Fundamentals
+            </button> -->
+
+             <a href="./Unit4.HTML" class="glow-btn flex items-center justify-center px-6 py-3 md:px-8 md:py-4 rounded-full font-semibold text-base md:text-lg mx-auto text-white bg-gradient-to-r from-blue-600 to-purple-700 transition-all duration-300 hover:opacity-90">
+               <i class="fas fa-arrow-right mr-2 md:mr-3"></i> Continue to Unit 4:
+            </a>
+            <style>
+            .glow-btn {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                text-decoration: none;
+            }
+
+            /* Optional: smooth scaling on hover */
+            .glow-btn:hover {
+                transform: scale(1.03);
+            }
+            </style>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-xl font-bold mb-4">Legacy Learning Trail</h3>
+                    <p class="text-slate-500 mb-4">The future of education, available to everyone, everywhere.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Modules</h4>
+                    <ul class="space-y-2 text-slate-500">
+                        <li><a href="#" class="hover:text-primary">Digital Literacy</a></li>
+                        <li><a href="#" class="hover:text-primary">HTML/CSS Basics</a></li>
+                        <li><a href="#" class="hover:text-primary text-primary font-medium">CSS Fundamentals</a></li>
+                        <li><a href="#" class="hover:text-primary">JavaScript Fundamentals</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-slate-500">
+                        <li><a href="#" class="hover:text-primary">CSS Cheat Sheet</a></li>
+                        <li><a href="#" class="hover:text-primary">Flexbox Playground</a></li>
+                        <li><a href="#" class="hover:text-primary">Grid Generator</a></li>
+                        <li><a href="#" class="hover:text-primary">Responsive Design Tools</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-slate-500">
+                        <li class="flex items-start">
+                            <i class="fas fa-envelope mt-1 mr-2 text-primary"></i>
+                            <span>nuhumuhammaddatti@gmail.com</span>
+                        </li>
+                        <!-- <li class="flex items-start">
+                            <i class="fas fa-globe mt-1 mr-2 text-primary"></i>
+                            <span>www.legacylearningtrail.io</span>
+                        </li> -->
+                        <li class="flex items-start">
+                            <i class="fas fa-phone"></i>
+                            <span>+234 808 844 0095</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-2 text-primary"></i>
+                            <span>Abuja, Nigeria</span>
+                        </li>
+                        
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-slate-800 mt-12 pt-8 text-center text-slate-600">
+                <p>© 2025 Legacy Learning Trail. Transforming education worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+     <!--Start Code Runner -->
+      <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style> 
+    /* Floating Button */
+    .floating-btn {
+      position: fixed; bottom:30px; right:30px; width:80px; height:80px;
+      background: linear-gradient(to bottom, #2563eb, #7c3aed);
+      border-radius:50%; display:flex; align-items:center; justify-content:center;
+      color:white; cursor:pointer; box-shadow:0 20px 40px rgba(0,83,51,0.3);
+      font-weight:700; animation: float 3s infinite; z-index:10000; border:none; font-size:1.2rem;
+    }
+    @keyframes float { 0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);} }
+    .floating-btn:hover { transform:scale(1.1); animation:none; }
+
+    /* Intro Popup */
+    .intro-popup { position:fixed; bottom:130px; right:30px; width:300px; background:white; border-radius:16px; padding:1.5rem; box-shadow:0 20px 60px rgba(0,0,0,0.3); z-index:10000; display:none; animation:slideUp 0.3s ease; }
+    @keyframes slideUp { from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+    .intro-popup h3 { color:#0f172a; margin-bottom:0.5rem; }
+    .intro-popup p { color:#64748b; font-size:0.9rem; margin-bottom:1rem; }
+    .popup-actions { display:flex; gap:10px; justify-content:flex-end; }
+    .popup-btn { padding:8px 16px; border:none; border-radius:8px; cursor:pointer; font-weight:600; transition:all 0.3s ease; }
+    .popup-btn.primary { background: linear-gradient(to bottom, #2563eb, #7c3aed); }
+    .popup-btn.secondary { background:#f1f5f9; color:#64748b; }
+
+    /* Overlay & iframe */
+    .overlay { position:fixed; top:0; left:0; right:0; bottom:0; background: rgba(0,0,0,0.7); backdrop-filter:blur(5px); display:none; align-items:center; justify-content:center; z-index:9999; padding:20px; }
+    .overlay iframe { width:95%; height:92%; border:none; border-radius:20px; box-shadow:0 30px 80px rgba(0,0,0,0.5); }
+
+    /* Loader before iframe shows */
+    .iframe-loader {
+      position: absolute; top:0; left:0; right:0; bottom:0;
+      display:flex; align-items:center; justify-content:center; flex-direction:column;
+      background: rgba(0,0,0,0.6); color:#fff; font-weight:600; font-size:1rem; z-index:10001;
+    }
+    .iframe-loader .spinner {
+      width:60px; height:60px; border:6px solid rgba(255,255,255,0.2);
+      border-top:6px solid #10b981; border-radius:50%; animation: spin 1s linear infinite; margin-bottom:15px;
+    }
+    @keyframes spin {0%{transform:rotate(0deg);}100%{transform:rotate(360deg);} }
+
+    .close-btn { position:absolute; top:20px; right:20px; background:rgba(0,0,0,0.5); color:white; border:none; width:50px; height:50px; border-radius:50%; display:flex; align-items:center; justify-content:center; cursor:pointer; font-size:1.5rem; z-index:10002; transition:all 0.3s ease; }
+    .close-btn:hover { background:rgba(0,0,0,0.7); transform:scale(1.1); }
+
+    @media (max-width:768px){
+      .hero h1 { font-size:2.5rem; } .hero p { font-size:1.1rem; } .features { grid-template-columns:1fr; }
+      .floating-btn { width:70px; height:70px; bottom:20px; right:20px; }
+      .intro-popup { width:280px; right:20px; }
+    }
+  </style>
+
+
+  <!-- Floating Button System -->
+  <button class="floating-btn" id="floatingBtn"><i class="fas fa-code"></i></button>
+
+  <div class="intro-popup" id="introPopup">
+    <h3><i class="fas fa-rocket"></i> AI Code Editor</h3>
+    <p>Launch our revolutionary HTML/CSS editor with AI assistant and live preview.</p>
+    <div class="popup-actions">
+      <button class="popup-btn secondary" id="closePopup">Later</button>
+      <button class="popup-btn primary" id="launchEditor">Launch Editor</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay">
+    <div class="iframe-loader" id="iframeLoader">
+      <div class="spinner"></div>
+      Loading editor...
+    </div>
+    <button class="close-btn" id="closeOverlay">×</button>
+    <iframe id="editorFrame" src="" title="AI Code Editor"></iframe>
+  </div>
+
+  <script>
+    const floatingBtn = document.getElementById('floatingBtn');
+    const introPopup = document.getElementById('introPopup');
+    const closePopup = document.getElementById('closePopup');
+    const launchEditor = document.getElementById('launchEditor');
+    const overlay = document.getElementById('overlay');
+    const closeOverlay = document.getElementById('closeOverlay');
+    const editorFrame = document.getElementById('editorFrame');
+    const iframeLoader = document.getElementById('iframeLoader');
+
+    floatingBtn.addEventListener('click', () => {
+      introPopup.style.display = introPopup.style.display === 'block' ? 'none' : 'block';
+    });
+
+    closePopup.addEventListener('click', () => { introPopup.style.display = 'none'; });
+
+    launchEditor.addEventListener('click', () => {
+      introPopup.style.display = 'none';
+      overlay.style.display = 'flex';
+      iframeLoader.style.display = 'flex';
+      editorFrame.style.display = 'none';
+      // Slight delay for realistic loading effect
+      setTimeout(() => {
+        editorFrame.src = 'code-editor-v1.0/index.html';
+      }, 50);
+    });
+
+    editorFrame.addEventListener('load', () => {
+      iframeLoader.style.display = 'none';
+      editorFrame.style.display = 'block';
+    });
+
+    closeOverlay.addEventListener('click', () => { overlay.style.display='none'; editorFrame.src=''; });
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay){ overlay.style.display='none'; editorFrame.src=''; }});
+    document.addEventListener('keydown', (e)=>{ if(e.key==='Escape' && overlay.style.display==='flex'){ overlay.style.display='none'; editorFrame.src=''; }});
+  </script>
+
+     <!-- Code Runner End -->
+
+</body>
+</html>

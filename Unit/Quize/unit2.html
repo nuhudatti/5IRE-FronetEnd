@@ -1,0 +1,2258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Structure & Multimedia Quiz | Legacy Learning Trail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563eb',
+                        secondary: '#7c3aed',
+                        dark: '#0f172a',
+                        light: '#f8fafc',
+                        success: '#10b981',
+                        warning: '#f59e0b',
+                        danger: '#ef4444'
+                    },
+                    fontFamily: {
+                        heading: ['Space Grotesk', 'sans-serif'],
+                        body: ['Inter', 'sans-serif']
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                        'typewriter': 'typewriter 2s steps(11) 1s 1 normal both',
+                        'blink': 'blink 1s steps(1) infinite'
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-20px)' }
+                        },
+                        typewriter: {
+                            from: { width: '0' },
+                            to: { width: '11ch' }
+                        },
+                        blink: {
+                            '50%': { borderColor: 'transparent' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #7c3aed;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --dark: #0f172a;
+            --light: #f8fafc;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(100, 116, 139, 0.2);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.5s;
+            transform: rotate(90deg);
+            transform-origin: 50% 50%;
+        }
+        
+        .neon-glow {
+            text-shadow: 0 0 10px rgba(37, 99, 235, 0.7), 0 0 20px rgba(37, 99, 235, 0.5);
+        }
+        
+        .code-editor {
+            background: #1a1f2e;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .editor-header {
+            background: #0d1421;
+            padding: 10px 15px;
+            border-bottom: 1px solid #2d3748;
+        }
+        
+        .editor-line {
+            padding: 2px 15px;
+            font-family: 'Fira Code', monospace;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .editor-line:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        
+        .tag-html { color: #e34c26; }
+        .tag-head { color: #3d8fc6; }
+        .tag-title { color: #f1e05a; }
+        .tag-body { color: #61dafb; }
+        .tag-h1 { color: #e06c75; }
+        .tag-p { color: #98c379; }
+        .tag-comment { color: #5c6370; }
+        
+        .quiz-option {
+            transition: all 0.3s ease;
+        }
+        
+        .quiz-option:hover {
+            transform: translateX(5px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .correct {
+            background: rgba(16, 185, 129, 0.15) !important;
+            border-color: #10b981 !important;
+        }
+        
+        .incorrect {
+            background: rgba(239, 68, 68, 0.15) !important;
+            border-color: #ef4444 !important;
+        }
+        
+        .explanation {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        
+        .explanation.active {
+            max-height: 500px;
+        }
+        
+        .section-card {
+            transition: all 0.3s ease;
+        }
+        
+        .section-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+        }
+        
+        .floating-animation {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .pulse-animation {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .typing-animation {
+            overflow: hidden;
+            border-right: 3px solid;
+            white-space: nowrap;
+            animation: typewriter 2s steps(11) 1s 1 normal both, blink 1s steps(1) infinite;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(37, 99, 235, 0.7);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            opacity: 0;
+            pointer-events: none;
+        }
+        
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(1000px) rotate(360deg); opacity: 0; }
+        }
+        
+        .home-icon {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid rgba(255,255,255,0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+        }
+        
+        .home-icon i {
+            color: white;
+            font-size: 1.5rem;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        
+        .home-icon:hover {
+            transform: scale(1.2) rotate(15deg);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.6), 0 0 40px rgba(124, 58, 237, 0.4);
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+        }
+        
+        .home-icon:hover i {
+            color: var(--success);
+        }
+        
+        .leaderboard-item {
+            transition: all 0.3s ease;
+        }
+        
+        .leaderboard-item:hover {
+            transform: translateX(10px);
+            background: rgba(37, 99, 235, 0.1);
+        }
+        
+        .countdown-timer {
+            font-family: 'Space Grotesk', monospace;
+            font-weight: 700;
+        }
+        
+        .timer-warning {
+            animation: pulse 1s infinite;
+        }
+        
+        .question-number {
+            transition: all 0.3s ease;
+        }
+        
+        .question-number.active {
+            background: var(--primary);
+            transform: scale(1.1);
+        }
+        
+        .question-number.answered {
+            background: var(--success);
+        }
+        
+        .question-number.skipped {
+            background: var(--warning);
+        }
+        
+        .streak-counter {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .streak-flame {
+            animation: flicker 0.5s infinite alternate;
+        }
+        
+        @keyframes flicker {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .progress-pulse {
+            animation: progress-pulse 2s infinite;
+        }
+        
+        @keyframes progress-pulse {
+            0% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(37, 99, 235, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 99, 235, 0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(-100px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        
+        .bounce-in {
+            animation: bounceIn 0.6s;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .question-container {
+            transition: all 0.5s ease;
+        }
+        
+        .question-container.active {
+            display: block;
+        }
+        
+        .question-container.inactive {
+            display: none;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .flip-in {
+            animation: flipIn 0.6s ease-out;
+        }
+        
+        @keyframes flipIn {
+            from { transform: rotateX(90deg); opacity: 0; }
+            to { transform: rotateX(0); opacity: 1; }
+        }
+        
+        .glow-btn {
+            background: linear-gradient(135deg, #2563eb, #7c3aed);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .glow-btn:hover {
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.6);
+            transform: translateY(-2px);
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .review-correct {
+            background: rgba(16, 185, 129, 0.1);
+            border-left: 4px solid #10b981;
+        }
+        
+        .review-incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+        }
+        
+        .review-skipped {
+            background: rgba(245, 158, 11, 0.1);
+            border-left: 4px solid #f59e0b;
+        }
+        
+        .badge-success {
+            background: #10b981;
+            color: white;
+        }
+        
+        .badge-danger {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .badge-warning {
+            background: #f59e0b;
+            color: white;
+        }
+        
+        .badge-secondary {
+            background: #7c3aed;
+            color: white;
+        }
+        
+        .tab-active {
+            background: rgba(37, 99, 235, 0.2);
+            border-bottom: 2px solid #2563eb;
+        }
+        
+        .smooth-transition {
+            transition: all 0.3s ease;
+        }
+
+        .practice-toggle {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .practice-switch {
+            position: relative;
+            width: 3rem;
+            height: 1.5rem;
+            background: #475569;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .practice-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .practice-slider {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: #10b981;
+            border-radius: 0.75rem;
+            transition: transform 0.3s ease;
+            transform: translateX(0);
+        }
+
+        .practice-switch input:checked + .practice-slider {
+            transform: translateX(1.5rem);
+        }
+
+        .practice-switch input:checked + .practice-slider {
+            background: #10b981;
+        }
+
+        .practice-switch .practice-slider::before {
+            position: absolute;
+            content: "";
+            height: 1.25rem;
+            width: 1.25rem;
+            left: 0.125rem;
+            bottom: 0.125rem;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .practice-switch input:checked + .practice-slider::before {
+            transform: translateX(1.5rem);
+        }
+
+        .answered-neutral {
+            background: #3b82f6 !important;
+        }
+    </style>
+</head>
+<body class="font-body">
+    <!-- Home Button -->
+    <a href="../Unit2.html#Quize" class="home-icon" id="homeButton">
+        <i class="fas fa-home"></i>
+    </a>
+
+    <!-- Preloader Overlay -->
+<div id="preloader" class="fixed inset-0 z-50 flex items-center justify-center bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 overflow-hidden">
+    <!-- Animated Background Particles -->
+    <div class="absolute inset-0">
+        <div class="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(120,119,198,0.3),transparent_50%),radial-gradient(circle_at_80%_20%,rgba(255,119,198,0.3),transparent_50%),radial-gradient(circle_at_40%_40%,rgba(120,200,255,0.3),transparent_50%)]"></div>
+        <canvas id="particleCanvas" class="absolute inset-0"></canvas>
+    </div>
+
+    <!-- Central Loading Container -->
+    <div class="relative z-10 text-center transform transition-all duration-1000 ease-out">
+        <!-- Glowing Orb Spinner -->
+        <div class="relative mb-8">
+            <div class="w-32 h-32 rounded-full bg-gradient-to-r from-blue-500 to-purple-600 flex items-center justify-center shadow-2xl shadow-purple-500/50 animate-spin-slow relative overflow-hidden">
+                <div class="absolute inset-0 bg-gradient-to-r from-blue-400/20 to-purple-400/20 animate-pulse rounded-full"></div>
+                <i class="fas fa-code text-4xl text-white relative z-10 animate-bounce"></i>
+                <!-- Orbiting Dots -->
+                <div class="absolute inset-0">
+                    <div class="absolute top-0 left-1/2 w-2 h-2 bg-white rounded-full transform -translate-x-1/2 animate-orbit" style="animation-delay: 0s;"></div>
+                    <div class="absolute bottom-0 right-1/2 w-2 h-2 bg-white rounded-full transform translate-x-1/2 animate-orbit" style="animation-delay: 1s;"></div>
+                    <div class="absolute top-1/2 left-0 w-2 h-2 bg-white rounded-full transform -translate-y-1/2 animate-orbit" style="animation-delay: 0.5s;"></div>
+                    <div class="absolute top-1/2 right-0 w-2 h-2 bg-white rounded-full transform translate-y-1/2 animate-orbit" style="animation-delay: 1.5s;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Educational Fact Carousel -->
+        <div class="max-w-md mx-auto">
+            <h2 class="text-2xl font-heading font-bold text-white mb-4 animate-fade-in-up">Loading HTML Mastery...</h2>
+            <div class="bg-slate-800/50 backdrop-blur-sm rounded-xl p-6 border border-slate-700/50 shadow-xl">
+                <p id="factText" class="text-lg text-slate-300 font-medium leading-relaxed animate-typewriter">Did you know? HTML powers 98% of websites worldwide.</p>
+                <div class="flex justify-center mt-4 space-x-2">
+                    <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div>
+                    <div class="w-2 h-2 bg-purple-500 rounded-full opacity-50"></div>
+                    <div class="w-2 h-2 bg-pink-500 rounded-full opacity-50"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-64 mx-auto mt-8 bg-slate-700 rounded-full h-2 overflow-hidden">
+            <div class="bg-gradient-to-r from-blue-500 to-purple-600 h-full rounded-full transition-all duration-3000 ease-out" style="width: 0%; animation: loadProgress 4s ease-in-out forwards;"></div>
+        </div>
+    </div>
+
+    <!-- Educational Tip Overlay -->
+    <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-center">
+        <div class="bg-black/20 backdrop-blur-md rounded-lg p-4 max-w-sm mx-auto border border-white/10">
+            <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>
+            <span id="tipText" class="text-sm text-slate-300">""Tip: The time element can be used to represent dates and times in a machine-readable format."</span>
+        </div>
+    </div>
+</div>
+
+<style>
+    @keyframes spin-slow {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+    }
+    @keyframes orbit {
+        0%, 100% { transform: rotate(0deg) translateX(16px) rotate(0deg); }
+        50% { transform: rotate(180deg) translateX(16px) rotate(-180deg); }
+    }
+    @keyframes fade-in-up {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes typewriter {
+        from { width: 0; }
+        to { width: 100%; }
+    }
+    @keyframes loadProgress {
+        0% { width: 0%; }
+        100% { width: 100%; }
+    }
+    .animate-spin-slow { animation: spin-slow 3s linear infinite; }
+    .animate-orbit { animation: orbit 2s linear infinite; }
+    .animate-fade-in-up { animation: fade-in-up 1s ease-out forwards; }
+    .animate-typewriter { overflow: hidden; border-right: 2px solid #2563eb; white-space: nowrap; animation: typewriter 2s steps(40) 1s 1 normal both, blink-caret 0.75s step-end infinite; }
+    @keyframes blink-caret {
+        from, to { border-color: transparent; }
+        50% { border-color: #2563eb; }
+    }
+</style>
+
+<script>
+    // Educational Facts Array
+    const facts = [
+         "Did you know? HTML was created in 1991 by Tim Berners-Lee at CERN.",
+                "Pro Tip: Always use semantic HTML for better accessibility and SEO.",
+                "Fun Fact: The first version of HTML had only 18 tags!",
+                "Mastery Hint: Use the <main> element to represent the main content of the body.",
+                "Advanced: HTML5 introduced new semantic elements like <article>, <section>, and <nav>.",
+                "Project Idea: Build a responsive portfolio site using HTML5 and CSS3.",
+                "HTML5+: The <canvas> element allows dynamic, scriptable rendering of 2D shapes and images.",
+                "Accessibility: Use alt attributes in <img> tags for screen readers."
+    ];
+
+    const tips = [
+         "Tip: Always use semantic HTML for better accessibility and SEO.",
+                "Tip: Use the <label> element with the 'for' attribute to associate labels with form inputs.",
+                "Tip: The <meta> tag with charset='utf-8' ensures proper character encoding.",
+                "Tip: Use <figure> and <figcaption> for images with captions.",
+                "Tip: The <time> element can be used to represent dates and times in a machine-readable format."
+    ];
+
+    let factIndex = 0;
+    let tipIndex = 0;
+
+    // Particle Canvas Animation
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    class Particle {
+        constructor() {
+            this.x = Math.random() * canvas.width;
+            this.y = Math.random() * canvas.height;
+            this.size = Math.random() * 2 + 1;
+            this.speedX = Math.random() * 0.5 - 0.25;
+            this.speedY = Math.random() * 0.5 - 0.25;
+            this.color = `hsl(${Math.random() * 60 + 240}, 70%, 60%)`;
+        }
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            if (this.x > canvas.width || this.x < 0) this.speedX = -this.speedX;
+            if (this.y > canvas.height || this.y < 0) this.speedY = -this.speedY;
+        }
+        draw() {
+            ctx.fillStyle = this.color;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+
+    const particles = [];
+    for (let i = 0; i < 100; i++) {
+        particles.push(new Particle());
+    }
+
+    function animateParticles() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+        requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+
+    // Cycle Facts
+    function cycleFacts() {
+        const factText = document.getElementById('factText');
+        factText.textContent = facts[factIndex];
+        factIndex = (factIndex + 1) % facts.length;
+    }
+    setInterval(cycleFacts, 3000);
+
+    // Cycle Tips
+    function cycleTips() {
+        const tipText = document.getElementById('tipText');
+        tipText.textContent = tips[tipIndex];
+        tipIndex = (tipIndex + 1) % tips.length;
+    }
+    setInterval(cycleTips, 5000);
+
+    // Hide Preloader on Load
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            document.getElementById('preloader').style.opacity = '0';
+            document.getElementById('preloader').style.pointerEvents = 'none';
+            document.body.classList.remove('preloader'); // Assuming body has overflow-hidden initially
+            setTimeout(() => {
+                document.getElementById('preloader').style.display = 'none';
+            }, 1000);
+        }, 2000); // 4 seconds delay for wow factor
+    });
+
+    // Responsive Canvas Resize
+    window.addEventListener('resize', () => {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+    });
+    // Load Once
+//     if (sessionStorage.getItem("preloaderShown")) {
+//   document.getElementById('preloader').style.display = 'none';
+// } else {
+//   sessionStorage.setItem("preloaderShown", "true");
+// }
+
+
+// Load Once
+    // Identify the current page uniquely (you can use pathname or title)
+const pageKey = "preloaderShown_" + window.location.pathname;
+
+// Check if this specific page preloader has already been shown
+if (sessionStorage.getItem(pageKey)) {
+  // Hide preloader immediately
+  document.getElementById("preloader").style.display = "none";
+} else {
+  // Mark this page as shown once it finishes loading
+  setTimeout(() => {
+    document.getElementById("preloader").style.opacity = "0";
+    document.getElementById("preloader").style.pointerEvents = "none";
+    setTimeout(() => {
+      document.getElementById("preloader").style.display = "none";
+      sessionStorage.setItem(pageKey, "true");
+    }, 2000); // fade out
+  }, 3000); // initial delay
+}
+
+</script>
+
+    <!-- Header -->
+    <header class="py-12 px-4 sm:px-8 relative overflow-hidden" id="header">
+        <div class="absolute inset-0 z-0">
+            <div class="absolute top-20 right-0 w-64 h-64 bg-purple-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-20 floating-animation"></div>
+            <div class="absolute top-40 left-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-30 floating-animation" style="animation-delay: 2s;"></div>
+            <div class="absolute bottom-20 right-1/4 w-96 h-96 bg-indigo-500 rounded-full mix-blend-soft-light filter blur-3xl opacity-10 floating-animation" style="animation-delay: 4s;"></div>
+        </div>
+        
+        <div class="max-w-6xl mx-auto relative z-10">
+            <div class="flex justify-center mb-6">
+                <div class="bg-gradient-to-r from-primary to-secondary p-1 rounded-full">
+                    <div class="bg-dark rounded-full px-6 py-2">
+                        <span class="text-sm font-semibold text-light">MODULE 2: HTML STRUCTURE & MULTIMEDIA</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center gap-8">
+                <div class="flex-1">
+                    <h1 class="text-4xl md:text-5xl font-heading font-bold mb-6 neon-glow">
+                        <span class="text-light">HTML Structure &</span> 
+                        <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-500">Multimedia Quiz</span>
+                    </h1>
+                    
+                    <p class="text-xl text-slate-300 mb-8">
+                        Test your knowledge of HTML lists, links, images, video, tables, and forms. Complete all sections to unlock your HTML Structure & Multimedia Badge.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4 mb-6">
+                        <div class="flex items-center">
+                            <i class="fas fa-clock text-primary mr-2"></i>
+                            <span>Estimated: 25 mins</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-question-circle text-secondary mr-2"></i>
+                            <span>40 Questions</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-trophy text-warning mr-2"></i>
+                            <span>Mastery Certificate</span>
+                        </div>
+                    </div>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <button id="startQuiz" class="glow-btn px-6 py-3 rounded-full font-semibold flex items-center hover:from-blue-700 hover:to-purple-700 transition-all duration-300">
+                            <i class="fas fa-play mr-2"></i> Start Quiz
+                        </button>
+                        <button id="viewLeaderboard" class="px-6 py-3 rounded-full font-semibold border border-slate-600 hover:border-primary flex items-center">
+                            <i class="fas fa-chart-bar mr-2"></i> View Leaderboard
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="flex-1 flex justify-center">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-blue-500 to-purple-600 rounded-2xl blur-xl opacity-20"></div>
+                        <div class="glass-card p-8 rounded-2xl relative">
+                            <div class="text-center mb-6">
+                                <i class="fas fa-code text-5xl text-primary mb-4"></i>
+                                <h3 class="text-2xl font-bold">Your Progress</h3>
+                            </div>
+                            
+                            <div class="flex justify-center mb-6">
+                                <div class="relative">
+                                    <svg class="w-32 h-32 progress-ring" viewBox="0 0 100 100">
+                                        <circle class="text-slate-700 stroke-current" stroke-width="8" cx="50" cy="50" r="40" fill="transparent"></circle>
+                                        <circle class="progress-ring-circle text-primary stroke-current" stroke-width="8" stroke-linecap="round" cx="50" cy="50" r="40" fill="transparent" stroke-dasharray="251.2" stroke-dashoffset="251.2"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex items-center justify-center">
+                                        <span class="text-2xl font-bold" id="progressPercentage">0%</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="grid grid-cols-3 gap-4">
+                                <div class="text-center p-3 rounded-xl bg-slate-800">
+                                    <div class="text-2xl font-bold text-primary" id="sectionsCount">4</div>
+                                    <div class="text-sm text-slate-400">Sections</div>
+                                </div>
+                                <div class="text-center p-3 rounded-xl bg-slate-800">
+                                    <div class="text-2xl font-bold text-secondary" id="questionsCount">40</div>
+                                    <div class="text-sm text-slate-400">Questions</div>
+                                </div>
+                                <div class="text-center p-3 rounded-xl bg-slate-800">
+                                    <div class="text-2xl font-bold text-success" id="correctCount">0</div>
+                                    <div class="text-sm text-slate-400">Correct</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Quiz Container -->
+    <div id="quizApp" class="max-w-6xl mx-auto px-4 sm:px-8 py-12 hidden">
+        <!-- Mode Toggle -->
+        <div class="glass-card p-4 mb-4">
+            <div class="practice-toggle">
+                <label class="text-sm font-medium text-slate-300">Practice Mode (Instant Feedback)</label>
+                <label class="practice-switch">
+                    <input type="checkbox" id="practiceMode" checked>
+                    <span class="practice-slider"></span>
+                </label>
+                <label class="text-sm font-medium text-slate-300">Test Mode</label>
+            </div>
+            <p class="text-xs text-slate-500 mt-1">Practice: See feedback immediately. Test: No feedback until end.</p>
+        </div>
+        
+        <!-- Timer and Progress Bar -->
+        <div class="glass-card p-6 mb-8">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-primary mr-2 text-xl"></i>
+                    <div class="countdown-timer text-2xl" id="timer">25:00</div>
+                </div>
+                
+                <div class="flex-1 max-w-2xl">
+                    <div class="flex justify-between text-sm text-slate-400 mb-2">
+                        <span>Quiz Progress</span>
+                        <span id="progressText">0/40</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-3">
+                        <div class="bg-gradient-to-r from-primary to-secondary h-3 rounded-full progress-pulse" id="progressBar" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="flex items-center">
+                    <i class="fas fa-fire text-warning mr-2 text-xl streak-flame"></i>
+                    <div class="text-lg font-bold" id="streakCounter">0</div>
+                    <span class="ml-1 text-slate-400">streak</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Question Navigation -->
+        <div class="glass-card p-6 mb-8">
+            <h3 class="text-lg font-bold mb-4 text-center">Question Navigation</h3>
+            <div class="flex flex-wrap gap-2 justify-center" id="questionNumbers">
+                <!-- Question numbers will be generated here -->
+            </div>
+        </div>
+        
+        <!-- Current Question Display -->
+        <div class="glass-card p-8 mb-8 question-container fade-in" id="currentQuestion">
+            <div class="flex justify-between items-start mb-6">
+                <div class="flex items-center">
+                    <span class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white font-bold text-lg mr-4">1</span>
+                    <h2 class="text-2xl font-bold" id="questionTitle">Which HTML tag is used to create an unordered list?</h2>
+                </div>
+                <span class="px-3 py-1 bg-slate-800 rounded-full text-sm" id="questionDifficulty">Easy</span>
+            </div>
+            
+            <div class="space-y-4 mb-6" id="questionOptions">
+                <!-- Options will be generated here -->
+            </div>
+            
+            <div class="explanation" id="questionExplanation">
+                <div class="p-4 bg-slate-800 rounded-lg">
+                    <div class="flex items-center mb-2">
+                        <i class="fas fa-lightbulb text-warning mr-2"></i>
+                        <h4 class="font-bold">Explanation</h4>
+                    </div>
+                    <p class="text-slate-300" id="explanationText">The &lt;ul&gt; tag is used to create an unordered (bulleted) list in HTML.</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Navigation Buttons -->
+        <div class="flex justify-between mt-8">
+            <button id="prevQuestion" class="px-6 py-3 rounded-lg font-semibold border border-slate-600 hover:border-primary flex items-center opacity-50 cursor-not-allowed" disabled>
+                <i class="fas fa-arrow-left mr-2"></i> Previous Question
+            </button>
+            
+            <div class="flex gap-4">
+                <button id="markForReview" class="px-6 py-3 rounded-lg font-semibold border border-warning text-warning hover:bg-warning hover:bg-opacity-10 flex items-center">
+                    <i class="fas fa-flag mr-2"></i> Mark for Review
+                </button>
+                <button id="nextQuestion" class="px-6 py-3 rounded-lg font-semibold bg-primary hover:bg-blue-700 flex items-center">
+                    Next Question <i class="fas fa-arrow-right ml-2"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Submit Quiz Button -->
+        <div class="text-center mt-12">
+            <button id="submitQuiz" class="px-8 py-4 rounded-full font-semibold bg-gradient-to-r from-success to-green-600 hover:from-green-700 hover:to-green-800 flex items-center mx-auto text-lg">
+                <i class="fas fa-paper-plane mr-2"></i> Submit Quiz
+            </button>
+            <p class="text-slate-400 mt-2">Once submitted, you cannot change your answers</p>
+        </div>
+    </div>
+
+    <!-- Results Panel -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 py-12 hidden" id="resultsPanel">
+        <div class="glass-card p-8 rounded-2xl">
+            <div class="text-center mb-8">
+                <i class="fas fa-trophy text-6xl text-warning mb-4"></i>
+                <h2 class="text-3xl font-heading font-bold mb-2">Quiz Completed!</h2>
+                <p class="text-xl text-slate-300">Congratulations on finishing the HTML Structure & Multimedia Quiz</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-slate-800 p-6 rounded-xl">
+                    <div class="text-4xl font-bold text-primary mb-2" id="scorePercentage">0%</div>
+                    <div class="text-slate-400">Your Score</div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl">
+                    <div class="text-4xl font-bold text-secondary mb-2" id="correctAnswers">0/40</div>
+                    <div class="text-slate-400">Correct Answers</div>
+                </div>
+                <div class="bg-slate-800 p-6 rounded-xl">
+                    <div class="text-4xl font-bold text-success mb-2" id="timeSpent">00:00</div>
+                    <div class="text-slate-400">Time Spent</div>
+                </div>
+            </div>
+            
+            <div class="mb-8">
+                <h3 class="text-2xl font-bold mb-4 text-center">Performance Analysis</h3>
+                <div class="space-y-4" id="performanceAnalysis">
+                    <!-- Performance analysis will be generated here -->
+                </div>
+            </div>
+            
+            <!-- Tabs for Results Navigation -->
+            <div class="mb-8">
+                <div class="flex border-b border-slate-700">
+                    <button id="reviewTab" class="flex-1 py-4 text-center font-semibold tab-active smooth-transition">
+                        <i class="fas fa-list-check mr-2"></i> Review Answers
+                    </button>
+                    <button id="leaderboardTab" class="flex-1 py-4 text-center font-semibold smooth-transition">
+                        <i class="fas fa-trophy mr-2"></i> Leaderboard
+                    </button>
+                </div>
+                
+                <!-- Review Answers Content -->
+                <div id="reviewContent" class="pt-6">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold mb-4">Your Answers Review</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-success mr-2"></div>
+                                <span>Correct Answers: <span id="reviewCorrectCount">0</span></span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-danger mr-2"></div>
+                                <span>Incorrect Answers: <span id="reviewIncorrectCount">0</span></span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-warning mr-2"></div>
+                                <span>Skipped Questions: <span id="reviewSkippedCount">0</span></span>
+                            </div>
+                            <div class="flex items-center">
+                                <div class="w-4 h-4 rounded-full bg-secondary mr-2"></div>
+                                <span>Marked for Review: <span id="reviewMarkedCount">0</span></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="space-y-6" id="answersReview">
+                        <!-- Answers review will be generated here -->
+                    </div>
+                </div>
+                
+                <!-- Leaderboard Content -->
+                <div id="leaderboardContent" class="pt-6 hidden">
+                    <div class="text-center mb-6">
+                        <i class="fas fa-trophy text-4xl text-warning mb-4"></i>
+                        <h3 class="text-2xl font-heading font-bold">HTML Structure & Multimedia Leaderboard</h3>
+                        <p class="text-slate-300 mt-2">Top performers in the HTML Structure & Multimedia Quiz</p>
+                    </div>
+                    
+                    <div class="space-y-4 mb-6" id="resultsLeaderboardList">
+                        <!-- Leaderboard items will be generated here -->
+                    </div>
+                    
+                    <div class="text-center">
+                        <p class="text-slate-400">Your position: <span id="userRank" class="font-bold">-</span></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4">
+                <button id="retakeQuiz" class="px-6 py-3 rounded-lg font-semibold bg-primary hover:bg-blue-700 flex items-center">
+                    <i class="fas fa-redo mr-2"></i> Retake Quiz
+                </button>
+                <button id="shareResults" class="px-6 py-3 rounded-lg font-semibold border border-slate-600 hover:border-primary flex items-center">
+                    <i class="fas fa-share-alt mr-2"></i> Share Results
+                </button>
+                <button id="downloadCertificate" class="px-6 py-3 rounded-lg font-semibold bg-gradient-to-r from-secondary to-purple-600 hover:from-purple-700 hover:to-purple-800 flex items-center">
+                    <i class="fas fa-download mr-2"></i> Download Certificate
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="py-12 border-t border-slate-800 mt-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <h3 class="text-xl font-bold mb-4">Legacy Learning Trail</h3>
+            <p class="text-slate-500 mb-6">The future of education, available to everyone, everywhere.</p>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-linkedin"></i></a>
+                <a href="#" class="text-slate-500 hover:text-primary"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="border-t border-slate-800 pt-8 text-center text-slate-600">
+                <p>© 2025 Legacy Learning Trail. Transforming education worldwide.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal HTML -->
+<div id="homeModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center hidden z-50">
+  <div class="bg-white dark:bg-gray-900 rounded-xl shadow-xl p-6 w-80 text-center relative animate-slideIn">
+    <h3 class="text-lg font-bold mb-4 text-gray-900 dark:text-gray-100">Return Options</h3>
+    <p class="text-gray-600 dark:text-gray-300 mb-6">Do you want to go back to start or exit the page?</p>
+    <div class="flex justify-between">
+      <button id="goStart" class="px-4 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition">Go to Start</button>
+      <button id="exitPage" class="px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition">Exit</button>
+    </div>
+  </div>
+</div>
+
+<style>
+/* Simple slide-in animation */
+@keyframes slideIn {
+  from { transform: translateY(-50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.animate-slideIn { animation: slideIn 0.3s ease-out; }
+</style>
+
+<script>
+    // Home button click
+document.getElementById('homeButton').addEventListener('click', function(e) {
+    e.preventDefault();
+
+    // Hide quiz/results sections
+    document.getElementById('quizApp').classList.add('hidden');
+    document.getElementById('resultsPanel').classList.add('hidden');
+
+    // Show modal
+    document.getElementById('homeModal').classList.remove('hidden');
+});
+
+// Go to Start button
+document.getElementById('goStart').addEventListener('click', function() {
+    document.getElementById('header').classList.remove('hidden'); // show hero/banner
+    document.getElementById('homeModal').classList.add('hidden');
+});
+
+// Exit Page button
+document.getElementById('exitPage').addEventListener('click', function() {
+    window.location.href = '../Unit2.html#Quize';
+});
+
+
+
+</script>
+
+
+    <script>
+        // Quiz Data - 40 questions for Module 2: HTML Structure & Multimedia
+        const quizData = [
+            // Lists & Links Questions (1-10)
+            {
+                id: 1,
+                question: "Which HTML tag is used to create an unordered list?",
+                options: ["<ul>", "<ol>", "<li>", "<list>"],
+                correctAnswer: 0,
+                explanation: "The <ul> tag is used to create an unordered (bulleted) list in HTML.",
+                difficulty: "Easy"
+            },
+            {
+                id: 2,
+                question: "What attribute is used to specify the URL in an anchor tag?",
+                options: ["src", "link", "href", "url"],
+                correctAnswer: 2,
+                explanation: "The href attribute specifies the URL of the page the link goes to.",
+                difficulty: "Easy"
+            },
+            {
+                id: 3,
+                question: "Which tag is used to define a list item?",
+                options: ["<ul>", "<ol>", "<li>", "<dl>"],
+                correctAnswer: 2,
+                explanation: "The <li> tag is used to define each item in both ordered and unordered lists.",
+                difficulty: "Easy"
+            },
+            {
+                id: 4,
+                question: "What does the 'target' attribute with value '_blank' do in an anchor tag?",
+                options: [
+                    "Opens the link in the same tab",
+                    "Opens the link in a new tab",
+                    "Opens the link in the parent frame",
+                    "Opens the link in a full window"
+                ],
+                correctAnswer: 1,
+                explanation: "The target='_blank' attribute value opens the linked document in a new tab or window.",
+                difficulty: "Easy"
+            },
+            {
+                id: 5,
+                question: "Which HTML element is used to create a description list?",
+                options: ["<dl>", "<dd>", "<dt>", "<desclist>"],
+                correctAnswer: 0,
+                explanation: "The <dl> tag defines a description list, which consists of terms and their descriptions.",
+                difficulty: "Medium"
+            },
+            {
+                id: 6,
+                question: "What is the purpose of the <nav> element?",
+                options: [
+                    "To create navigation links",
+                    "To define a section of navigation links",
+                    "To create a navbar",
+                    "All of the above"
+                ],
+                correctAnswer: 3,
+                explanation: "The <nav> element is used to define a set of navigation links, which can be used for site navigation, table of contents, etc.",
+                difficulty: "Medium"
+            },
+            {
+                id: 7,
+                question: "Which attribute is used to create a link that opens the user's email client?",
+                options: ["mail", "email", "mailto", "href"],
+                correctAnswer: 2,
+                explanation: "The mailto: scheme inside an href attribute creates a link that opens the user's email client.",
+                difficulty: "Medium"
+            },
+            {
+                id: 8,
+                question: "How can you create a nested list in HTML?",
+                options: [
+                    "By placing a <ul> or <ol> inside an <li> element",
+                    "By using the <nested> tag",
+                    "By adding a class='nested' to list items",
+                    "HTML doesn't support nested lists"
+                ],
+                correctAnswer: 0,
+                explanation: "You can create a nested list by placing a <ul> or <ol> element inside an <li> element of the parent list.",
+                difficulty: "Hard"
+            },
+            {
+                id: 9,
+                question: "What is the difference between <ol> and <ul> elements?",
+                options: [
+                    "<ol> creates ordered lists, <ul> creates unordered lists",
+                    "<ol> creates unordered lists, <ul> creates ordered lists",
+                    "There is no difference",
+                    "<ol> is for outlines, <ul> is for regular lists"
+                ],
+                correctAnswer: 0,
+                explanation: "<ol> creates ordered (numbered) lists, while <ul> creates unordered (bulleted) lists.",
+                difficulty: "Hard"
+            },
+            {
+                id: 10,
+                question: "Which attribute is used to specify that a link should not be followed by search engines?",
+                options: ["nofollow", "rel", "noindex", "searchable"],
+                correctAnswer: 1,
+                explanation: "The rel='nofollow' attribute tells search engines not to follow the link or pass any ranking power to the linked page.",
+                difficulty: "Hard"
+            },
+
+            // Images & Video Questions (11-20)
+            {
+                id: 11,
+                question: "Which attribute is required for the <img> tag?",
+                options: ["src", "alt", "width", "height"],
+                correctAnswer: 0,
+                explanation: "The src attribute is required as it specifies the path to the image.",
+                difficulty: "Easy"
+            },
+            {
+                id: 12,
+                question: "What is the purpose of the alt attribute in an <img> tag?",
+                options: [
+                    "To provide alternative text if the image cannot be displayed",
+                    "To add a tooltip to the image",
+                    "To specify the alignment of the image",
+                    "To set the image size"
+                ],
+                correctAnswer: 0,
+                explanation: "The alt attribute provides alternative text for an image if it cannot be displayed, and is important for accessibility.",
+                difficulty: "Easy"
+            },
+            {
+                id: 13,
+                question: "Which HTML5 element is used to embed video content?",
+                options: ["<video>", "<media>", "<movie>", "<embed>"],
+                correctAnswer: 0,
+                explanation: "The <video> element is used to embed video content in an HTML document.",
+                difficulty: "Easy"
+            },
+            {
+                id: 14,
+                question: "Which attribute is used to make a video play automatically when the page loads?",
+                options: ["auto", "autoplay", "play", "start"],
+                correctAnswer: 1,
+                explanation: "The autoplay attribute specifies that the video will start playing as soon as it is ready.",
+                difficulty: "Easy"
+            },
+            {
+                id: 15,
+                question: "What is the purpose of the <figure> element?",
+                options: [
+                    "To represent self-contained content, like images with captions",
+                    "To create geometric shapes",
+                    "To define a diagram",
+                    "To set the layout of the page"
+                ],
+                correctAnswer: 0,
+                explanation: "The <figure> element represents self-contained content, like images, diagrams, or code listings, with an optional caption.",
+                difficulty: "Medium"
+            },
+            {
+                id: 16,
+                question: "Which element is used within <figure> to provide a caption?",
+                options: ["<caption>", "<figcaption>", "<legend>", "<title>"],
+                correctAnswer: 1,
+                explanation: "The <figcaption> element is used to provide a caption for the content inside a <figure> element.",
+                difficulty: "Medium"
+            },
+            {
+                id: 17,
+                question: "What is the purpose of the poster attribute in the <video> element?",
+                options: [
+                    "To specify an image to be shown while the video is downloading",
+                    "To add a watermark to the video",
+                    "To set the video thumbnail",
+                    "To display an advertisement before the video"
+                ],
+                correctAnswer: 0,
+                explanation: "The poster attribute specifies an image to be shown while the video is downloading, or until the user hits the play button.",
+                difficulty: "Medium"
+            },
+            {
+                id: 18,
+                question: "Which HTML element is used to embed external web pages?",
+                options: ["<embed>", "<object>", "<iframe>", "<external>"],
+                correctAnswer: 2,
+                explanation: "The <iframe> element is used to embed another HTML page into the current page.",
+                difficulty: "Hard"
+            },
+            {
+                id: 19,
+                question: "What is the difference between the <canvas> and <svg> elements?",
+                options: [
+                    "<canvas> is for bitmap graphics, <svg> is for vector graphics",
+                    "<canvas> is for vector graphics, <svg> is for bitmap graphics",
+                    "There is no difference",
+                    "<canvas> is for images, <svg> is for video"
+                ],
+                correctAnswer: 0,
+                explanation: "<canvas> is used for bitmap graphics (pixel-based) that can be manipulated with JavaScript, while <svg> is for vector graphics (math-based) that scale without losing quality.",
+                difficulty: "Hard"
+            },
+            {
+                id: 20,
+                question: "Which attribute of the <source> element specifies the media type of the resource?",
+                options: ["src", "media", "type", "mime"],
+                correctAnswer: 2,
+                explanation: "The type attribute specifies the media type of the resource, which helps the browser determine if it can play that file format.",
+                difficulty: "Hard"
+            },
+
+            // Tables Questions (21-30)
+            {
+                id: 21,
+                question: "Which HTML tag is used to create a table?",
+                options: ["<table>", "<tab>", "<grid>", "<tbl>"],
+                correctAnswer: 0,
+                explanation: "The <table> tag is used to create a table in HTML.",
+                difficulty: "Easy"
+            },
+            {
+                id: 22,
+                question: "Which tag is used to create a table row?",
+                options: ["<tr>", "<td>", "<row>", "<th>"],
+                correctAnswer: 0,
+                explanation: "The <tr> tag defines a row in an HTML table.",
+                difficulty: "Easy"
+            },
+            {
+                id: 23,
+                question: "Which tag is used to create a table header cell?",
+                options: ["<td>", "<th>", "<header>", "<thead>"],
+                correctAnswer: 1,
+                explanation: "The <th> tag defines a header cell in an HTML table, which is typically bold and centered.",
+                difficulty: "Easy"
+            },
+            {
+                id: 24,
+                question: "Which tag is used to create a table data cell?",
+                options: ["<td>", "<th>", "<data>", "<cell>"],
+                correctAnswer: 0,
+                explanation: "The <td> tag defines a standard data cell in an HTML table.",
+                difficulty: "Easy"
+            },
+            {
+                id: 25,
+                question: "Which attribute is used to merge table cells horizontally?",
+                options: ["rowspan", "colspan", "merge", "span"],
+                correctAnswer: 1,
+                explanation: "The colspan attribute specifies the number of columns a cell should span (merge horizontally).",
+                difficulty: "Medium"
+            },
+            {
+                id: 26,
+                question: "Which attribute is used to merge table cells vertically?",
+                options: ["rowspan", "colspan", "merge", "span"],
+                correctAnswer: 0,
+                explanation: "The rowspan attribute specifies the number of rows a cell should span (merge vertically).",
+                difficulty: "Medium"
+            },
+            {
+                id: 27,
+                question: "Which element is used to group the header content in a table?",
+                options: ["<header>", "<thead>", "<th>", "<tfoot>"],
+                correctAnswer: 1,
+                explanation: "The <thead> element is used to group the header content in a table.",
+                difficulty: "Medium"
+            },
+            {
+                id: 28,
+                question: "Which element is used to group the body content in a table?",
+                options: ["<body>", "<tbody>", "<tcontent>", "<tblbody>"],
+                correctAnswer: 1,
+                explanation: "The <tbody> element is used to group the body content in a table.",
+                difficulty: "Hard"
+            },
+            {
+                id: 29,
+                question: "Which element is used to group the footer content in a table?",
+                options: ["<footer>", "<tfoot>", "<tfooter>", "<tblfoot>"],
+                correctAnswer: 1,
+                explanation: "The <tfoot> element is used to group the footer content in a table.",
+                difficulty: "Hard"
+            },
+            {
+                id: 30,
+                question: "Which element is used to add a caption to a table?",
+                options: ["<caption>", "<title>", "<description>", "<summary>"],
+                correctAnswer: 0,
+                explanation: "The <caption> element is used to add a caption to a table, which is displayed above the table by default.",
+                difficulty: "Hard"
+            },
+
+            // Forms Questions (31-40)
+            {
+                id: 31,
+                question: "Which HTML tag is used to create a form?",
+                options: ["<form>", "<input>", "<fieldset>", "<submit>"],
+                correctAnswer: 0,
+                explanation: "The <form> tag is used to create an HTML form for user input.",
+                difficulty: "Easy"
+            },
+            {
+                id: 32,
+                question: "Which attribute specifies where to send the form data when the form is submitted?",
+                options: ["method", "action", "target", "send"],
+                correctAnswer: 1,
+                explanation: "The action attribute specifies where to send the form data when a form is submitted.",
+                difficulty: "Easy"
+            },
+            {
+                id: 33,
+                question: "Which input type creates a text field?",
+                options: ["text", "textarea", "string", "input"],
+                correctAnswer: 0,
+                explanation: "The input type='text' creates a single-line text input field.",
+                difficulty: "Easy"
+            },
+            {
+                id: 34,
+                question: "Which input type creates a checkbox?",
+                options: ["checkbox", "check", "box", "toggle"],
+                correctAnswer: 0,
+                explanation: "The input type='checkbox' creates a checkbox that allows users to select multiple options.",
+                difficulty: "Easy"
+            },
+            {
+                id: 35,
+                question: "Which input type creates a radio button?",
+                options: ["radio", "button", "select", "option"],
+                correctAnswer: 0,
+                explanation: "The input type='radio' creates a radio button that allows users to select only one option from a group.",
+                difficulty: "Medium"
+            },
+            {
+                id: 36,
+                question: "Which element is used to create a drop-down list?",
+                options: ["<select>", "<option>", "<datalist>", "<dropdown>"],
+                correctAnswer: 0,
+                explanation: "The <select> element is used to create a drop-down list of options.",
+                difficulty: "Medium"
+            },
+            {
+                id: 37,
+                question: "Which element is used within a <select> element to define the available options?",
+                options: ["<option>", "<item>", "<value>", "<choice>"],
+                correctAnswer: 0,
+                explanation: "The <option> element is used within a <select> element to define the available options in the drop-down list.",
+                difficulty: "Medium"
+            },
+            {
+                id: 38,
+                question: "Which attribute makes a form field required?",
+                options: ["required", "mandatory", "necessary", "must"],
+                correctAnswer: 0,
+                explanation: "The required attribute specifies that an input field must be filled out before submitting the form.",
+                difficulty: "Hard"
+            },
+            {
+                id: 39,
+                question: "Which element is used to group related elements in a form?",
+                options: ["<group>", "<fieldset>", "<div>", "<section>"],
+                correctAnswer: 1,
+                explanation: "The <fieldset> element is used to group related elements in a form, and it often includes a <legend> element to provide a caption.",
+                difficulty: "Hard"
+            },
+            {
+                id: 40,
+                question: "Which method is used to submit form data in the URL?",
+                options: ["POST", "GET", "SEND", "SUBMIT"],
+                correctAnswer: 1,
+                explanation: "The GET method appends form data to the URL in name/value pairs, which is visible in the browser's address bar.",
+                difficulty: "Hard"
+            }
+        ];
+
+        // Quiz State Management
+        const quizState = {
+            currentQuestion: 1,
+            answers: {},
+            startTime: null,
+            timer: null,
+            timeRemaining: 25 * 60, // 25 minutes in seconds
+            streak: 0,
+            totalQuestions: quizData.length,
+            markedForReview: [],
+            quizStarted: false,
+            submitted: false,
+            practiceMode: true,
+            userName: null
+        };
+
+        // Initialize the quiz
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set total questions count
+            document.getElementById('questionsCount').textContent = quizState.totalQuestions;
+            
+            // Mode toggle
+            document.getElementById('practiceMode').addEventListener('change', function() {
+                quizState.practiceMode = this.checked;
+            });
+            
+            // Start quiz button
+            document.getElementById('startQuiz').addEventListener('click', startQuiz);
+            
+            // View leaderboard button
+            document.getElementById('viewLeaderboard').addEventListener('click', function() {
+                const leaderboard = JSON.parse(localStorage.getItem('htmlStructureQuizLeaderboard') || '[]');
+                updateLeaderboardDisplay(leaderboard);
+                document.getElementById('userRank').textContent = '-';
+                document.getElementById('header').classList.add('hidden');
+                document.getElementById('quizApp').classList.add('hidden');
+                document.getElementById('resultsPanel').classList.remove('hidden');
+                // Switch to leaderboard
+                document.getElementById('reviewTab').classList.remove('tab-active');
+                document.getElementById('leaderboardTab').classList.add('tab-active');
+                document.getElementById('reviewContent').classList.add('hidden');
+                document.getElementById('leaderboardContent').classList.remove('hidden');
+            });
+            
+            // Home button
+            document.getElementById('homeButton').addEventListener('click', function(e) {
+                e.preventDefault();
+                document.getElementById('header').classList.remove('hidden');
+                document.getElementById('quizApp').classList.add('hidden');
+                document.getElementById('resultsPanel').classList.add('hidden');
+                quizState.submitted = false;
+            });
+            
+            // Tabs in results panel
+            document.getElementById('reviewTab').addEventListener('click', function() {
+                document.getElementById('reviewTab').classList.add('tab-active');
+                document.getElementById('leaderboardTab').classList.remove('tab-active');
+                document.getElementById('reviewContent').classList.remove('hidden');
+                document.getElementById('leaderboardContent').classList.add('hidden');
+            });
+            
+            document.getElementById('leaderboardTab').addEventListener('click', function() {
+                document.getElementById('leaderboardTab').classList.add('tab-active');
+                document.getElementById('reviewTab').classList.remove('tab-active');
+                document.getElementById('leaderboardContent').classList.remove('hidden');
+                document.getElementById('reviewContent').classList.add('hidden');
+            });
+            
+            // Retake quiz button
+            document.getElementById('retakeQuiz').addEventListener('click', resetQuiz);
+            
+            // Share results button
+            document.getElementById('shareResults').addEventListener('click', shareResults);
+            
+            // Download certificate button
+            document.getElementById('downloadCertificate').addEventListener('click', downloadCertificate);
+            
+            // Submit quiz button
+            document.getElementById('submitQuiz').addEventListener('click', submitQuiz);
+            
+            // Navigation buttons
+            document.getElementById('prevQuestion').addEventListener('click', goToPreviousQuestion);
+            document.getElementById('nextQuestion').addEventListener('click', goToNextQuestion);
+            document.getElementById('markForReview').addEventListener('click', toggleMarkForReview);
+            
+            // Initialize particles
+            createParticles();
+            
+            // Generate question navigation
+            generateQuestionNavigation();
+            
+            // Load first question
+            loadQuestion(1);
+        });
+
+        function startQuiz() {
+            // Get user name
+            const userName = prompt("Please enter your name for the quiz:");
+            quizState.userName = userName || "Anonymous";
+            
+            quizState.quizStarted = true;
+            quizState.submitted = false;
+            quizState.startTime = new Date();
+            quizState.timeRemaining = 25 * 60; // 25 minutes
+            
+            // Show quiz elements
+            document.getElementById('header').classList.add('hidden');
+            document.getElementById('quizApp').classList.remove('hidden');
+            
+            // Start timer
+            startTimer();
+            
+            // Scroll to quiz
+            document.getElementById('quizApp').scrollIntoView({ behavior: 'smooth' });
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Update progress
+            updateProgress();
+        }
+
+        function loadQuestion(questionId) {
+            const question = quizData.find(q => q.id === questionId);
+            if (!question) return;
+            
+            // Update current question in state
+            quizState.currentQuestion = questionId;
+            
+            // Update question number and title
+            document.getElementById('questionTitle').textContent = question.question;
+            document.getElementById('questionDifficulty').textContent = question.difficulty;
+            
+            // Update question number indicator
+            document.querySelector('#currentQuestion .w-10').textContent = questionId;
+            
+            // Generate options
+            const optionsContainer = document.getElementById('questionOptions');
+            optionsContainer.innerHTML = '';
+            
+            const showFeedback = quizState.practiceMode || quizState.submitted;
+            
+            question.options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'quiz-option p-4 border border-slate-600 rounded-lg cursor-pointer flip-in';
+                optionElement.setAttribute('data-option', index);
+                
+                // Check if this option was previously selected
+                const isSelected = quizState.answers[questionId] === index;
+                const isCorrect = quizState.answers[questionId] !== undefined && index === question.correctAnswer;
+                
+                if (isSelected) {
+                    if (showFeedback) {
+                        optionElement.classList.add(isCorrect ? 'correct' : 'incorrect');
+                    }
+                }
+                
+                optionElement.innerHTML = `
+                    <div class="flex items-center">
+                        <div class="w-6 h-6 rounded-full border-2 ${isSelected ? 'border-primary' : 'border-slate-500'} mr-3 flex items-center justify-center">
+                            <div class="w-3 h-3 rounded-full bg-primary ${isSelected ? '' : 'hidden'}"></div>
+                        </div>
+                        <span>${option}</span>
+                    </div>
+                `;
+                
+                optionElement.addEventListener('click', () => selectAnswer(questionId, index));
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // Update explanation
+            document.getElementById('explanationText').textContent = question.explanation;
+            
+            // Show/hide explanation based on whether answer was selected and feedback mode
+            const explanation = document.getElementById('questionExplanation');
+            if (quizState.answers[questionId] !== undefined && showFeedback) {
+                explanation.classList.add('active');
+            } else {
+                explanation.classList.remove('active');
+            }
+            
+            // Update question navigation
+            updateQuestionNavigation();
+            
+            // Update navigation buttons
+            updateNavigationButtons();
+            
+            // Add animation
+            document.getElementById('currentQuestion').classList.add('fade-in');
+            setTimeout(() => {
+                document.getElementById('currentQuestion').classList.remove('fade-in');
+            }, 500);
+        }
+
+        function selectAnswer(questionId, optionIndex) {
+            const question = quizData.find(q => q.id === questionId);
+            if (!question) return;
+            
+            // Store answer
+            quizState.answers[questionId] = optionIndex;
+            
+            // Check if answer is correct (for streak, even in test mode)
+            const isCorrect = optionIndex === question.correctAnswer;
+            
+            // Update streak
+            if (isCorrect) {
+                quizState.streak++;
+                document.getElementById('streakCounter').textContent = quizState.streak;
+                // Add streak animation if streak is high
+                if (quizState.streak >= 3) {
+                    document.getElementById('streakCounter').classList.add('pulse-animation');
+                }
+            } else {
+                quizState.streak = 0;
+                document.getElementById('streakCounter').textContent = quizState.streak;
+                document.getElementById('streakCounter').classList.remove('pulse-animation');
+            }
+            
+            // Reload question to update UI
+            loadQuestion(questionId);
+            
+            // Update progress
+            updateProgress();
+            
+            // Create particle effect for correct answers only in practice mode
+            if (isCorrect && quizState.practiceMode) {
+                const selectedOption = document.querySelector(`[data-option="${optionIndex}"]`);
+                createAnswerParticles(selectedOption);
+            }
+            
+            // Auto-advance to next question if not the last and in practice mode
+            if (quizState.practiceMode && questionId < quizState.totalQuestions) {
+                setTimeout(() => {
+                    goToNextQuestion();
+                }, 1000);
+            }
+        }
+
+        function toggleMarkForReview() {
+            const questionId = quizState.currentQuestion;
+            const index = quizState.markedForReview.indexOf(questionId);
+            
+            if (index === -1) {
+                // Mark for review
+                quizState.markedForReview.push(questionId);
+                document.getElementById('markForReview').innerHTML = '<i class="fas fa-flag-checkered mr-2"></i> Marked for Review';
+                document.getElementById('markForReview').classList.add('bg-warning', 'text-dark');
+                document.getElementById('markForReview').classList.remove('border-warning', 'text-warning');
+            } else {
+                // Unmark
+                quizState.markedForReview.splice(index, 1);
+                document.getElementById('markForReview').innerHTML = '<i class="fas fa-flag mr-2"></i> Mark for Review';
+                document.getElementById('markForReview').classList.remove('bg-warning', 'text-dark');
+                document.getElementById('markForReview').classList.add('border-warning', 'text-warning');
+            }
+            
+            // Update question navigation
+            updateQuestionNavigation();
+        }
+
+        function goToPreviousQuestion() {
+            if (quizState.currentQuestion > 1) {
+                loadQuestion(quizState.currentQuestion - 1);
+            }
+        }
+
+        function goToNextQuestion() {
+            if (quizState.currentQuestion < quizState.totalQuestions) {
+                loadQuestion(quizState.currentQuestion + 1);
+            } else {
+                // If it's the last question, show submit button
+                document.getElementById('nextQuestion').innerHTML = 'Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>';
+            }
+        }
+
+        function updateNavigationButtons() {
+            const prevButton = document.getElementById('prevQuestion');
+            const nextButton = document.getElementById('nextQuestion');
+            
+            // Update previous button
+            if (quizState.currentQuestion === 1) {
+                prevButton.disabled = true;
+                prevButton.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                prevButton.disabled = false;
+                prevButton.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+            
+            // Update next button
+            if (quizState.currentQuestion === quizState.totalQuestions) {
+                nextButton.innerHTML = 'Finish Quiz <i class="fas fa-flag-checkered ml-2"></i>';
+            } else {
+                nextButton.innerHTML = 'Next Question <i class="fas fa-arrow-right ml-2"></i>';
+            }
+            
+            // Update mark for review button
+            const isMarked = quizState.markedForReview.includes(quizState.currentQuestion);
+            if (isMarked) {
+                document.getElementById('markForReview').innerHTML = '<i class="fas fa-flag-checkered mr-2"></i> Marked for Review';
+                document.getElementById('markForReview').classList.add('bg-warning', 'text-dark');
+                document.getElementById('markForReview').classList.remove('border-warning', 'text-warning');
+            } else {
+                document.getElementById('markForReview').innerHTML = '<i class="fas fa-flag mr-2"></i> Mark for Review';
+                document.getElementById('markForReview').classList.remove('bg-warning', 'text-dark');
+                document.getElementById('markForReview').classList.add('border-warning', 'text-warning');
+            }
+        }
+
+        function generateQuestionNavigation() {
+            const container = document.getElementById('questionNumbers');
+            container.innerHTML = '';
+            
+            quizData.forEach(question => {
+                const button = document.createElement('button');
+                button.className = 'question-number w-10 h-10 rounded-full bg-slate-700 flex items-center justify-center font-semibold';
+                button.textContent = question.id;
+                button.setAttribute('data-question', question.id);
+                
+                button.addEventListener('click', function() {
+                    const questionId = parseInt(this.getAttribute('data-question'));
+                    loadQuestion(questionId);
+                });
+                
+                container.appendChild(button);
+            });
+        }
+
+        function updateQuestionNavigation() {
+            document.querySelectorAll('.question-number').forEach(button => {
+                const questionId = parseInt(button.getAttribute('data-question'));
+                const isAnswered = quizState.answers.hasOwnProperty(questionId);
+                const isMarked = quizState.markedForReview.includes(questionId);
+                const isCurrent = questionId === quizState.currentQuestion;
+                
+                // Reset classes
+                button.classList.remove('active', 'answered', 'bg-success', 'bg-danger', 'bg-warning', 'bg-primary', 'bg-slate-700', 'answered-neutral');
+                
+                if (isCurrent) {
+                    button.classList.add('active', 'bg-primary');
+                } else if (isMarked) {
+                    button.classList.add('bg-warning');
+                } else if (isAnswered) {
+                    const question = quizData.find(q => q.id === questionId);
+                    const isCorrect = quizState.answers[questionId] === question.correctAnswer;
+                    if (quizState.practiceMode || quizState.submitted) {
+                        button.classList.add('answered', isCorrect ? 'bg-success' : 'bg-danger');
+                    } else {
+                        button.classList.add('answered-neutral');
+                    }
+                } else {
+                    button.classList.add('bg-slate-700');
+                }
+            });
+        }
+
+        function updateProgress() {
+            const answered = Object.keys(quizState.answers).length;
+            const progress = (answered / quizState.totalQuestions) * 100;
+            
+            // Update progress bar
+            document.getElementById('progressBar').style.width = `${progress}%`;
+            document.getElementById('progressText').textContent = `${answered}/${quizState.totalQuestions}`;
+            
+            // Update progress percentage
+            document.getElementById('progressPercentage').textContent = `${Math.round(progress)}%`;
+            
+            // Update progress ring
+            const circumference = 2 * Math.PI * 40;
+            const offset = circumference - (progress / 100) * circumference;
+            document.querySelector('.progress-ring-circle').style.strokeDashoffset = offset;
+            
+            // Update correct count
+            const correct = Object.keys(quizState.answers).filter(id => {
+                const question = quizData.find(q => q.id === parseInt(id));
+                return question && quizState.answers[id] === question.correctAnswer;
+            }).length;
+            document.getElementById('correctCount').textContent = correct;
+        }
+
+        function startTimer() {
+            updateTimerDisplay();
+            
+            quizState.timer = setInterval(() => {
+                quizState.timeRemaining--;
+                updateTimerDisplay();
+                
+                if (quizState.timeRemaining <= 0) {
+                    clearInterval(quizState.timer);
+                    submitQuiz();
+                } else if (quizState.timeRemaining <= 60) {
+                    // Less than a minute remaining
+                    document.getElementById('timer').classList.add('timer-warning', 'text-danger');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(quizState.timeRemaining / 60);
+            const seconds = quizState.timeRemaining % 60;
+            document.getElementById('timer').textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function submitQuiz() {
+            // Stop timer
+            clearInterval(quizState.timer);
+            quizState.submitted = true;
+            
+            // Calculate results
+            const totalQuestions = quizState.totalQuestions;
+            const correctAnswers = Object.keys(quizState.answers).filter(id => {
+                const question = quizData.find(q => q.id === parseInt(id));
+                return question && quizState.answers[id] === question.correctAnswer;
+            }).length;
+            const scorePercentage = Math.round((correctAnswers / totalQuestions) * 100);
+            
+            // Calculate time spent
+            const endTime = new Date();
+            const timeDiff = endTime - quizState.startTime;
+            const minutes = Math.floor(timeDiff / 60000);
+            const seconds = Math.floor((timeDiff % 60000) / 1000);
+            const timeSpent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            
+            // Update results
+            document.getElementById('scorePercentage').textContent = `${scorePercentage}%`;
+            document.getElementById('correctAnswers').textContent = `${correctAnswers}/${totalQuestions}`;
+            document.getElementById('timeSpent').textContent = timeSpent;
+            
+            // Generate performance analysis
+            generatePerformanceAnalysis();
+            
+            // Generate answers review
+            generateAnswersReview();
+            
+            // Update leaderboard
+            updateLeaderboard(scorePercentage, correctAnswers, timeSpent);
+            
+            // Show results panel
+            document.getElementById('quizApp').classList.add('hidden');
+            document.getElementById('resultsPanel').classList.remove('hidden');
+            
+            // Default to review tab
+            document.getElementById('reviewTab').classList.add('tab-active');
+            document.getElementById('leaderboardTab').classList.remove('tab-active');
+            document.getElementById('reviewContent').classList.remove('hidden');
+            document.getElementById('leaderboardContent').classList.add('hidden');
+            
+            // Scroll to results
+            document.getElementById('resultsPanel').scrollIntoView({ behavior: 'smooth' });
+            
+            // Create celebration effect
+            createCelebrationEffect();
+        }
+
+        function generatePerformanceAnalysis() {
+            const container = document.getElementById('performanceAnalysis');
+            container.innerHTML = '';
+            
+            // Define sections
+            const sections = [
+                { name: "Lists & Links", range: [1, 10] },
+                { name: "Images & Video", range: [11, 20] },
+                { name: "Tables", range: [21, 30] },
+                { name: "Forms", range: [31, 40] }
+            ];
+            
+            sections.forEach(section => {
+                const sectionQuestions = quizData.filter(q => q.id >= section.range[0] && q.id <= section.range[1]);
+                const sectionAnswers = sectionQuestions.filter(q => quizState.answers.hasOwnProperty(q.id));
+                const sectionCorrect = sectionAnswers.filter(q => quizState.answers[q.id] === q.correctAnswer).length;
+                const sectionPercentage = sectionQuestions.length > 0 ? Math.round((sectionCorrect / sectionQuestions.length) * 100) : 0;
+                
+                const performanceItem = document.createElement('div');
+                performanceItem.innerHTML = `
+                    <div class="flex justify-between mb-1">
+                        <span>${section.name}</span>
+                        <span>${sectionPercentage}%</span>
+                    </div>
+                    <div class="w-full bg-slate-700 rounded-full h-2.5">
+                        <div class="h-2.5 rounded-full" style="width: ${sectionPercentage}%; background: ${getPerformanceColor(sectionPercentage)}"></div>
+                    </div>
+                `;
+                
+                container.appendChild(performanceItem);
+            });
+        }
+
+        function generateAnswersReview() {
+            const container = document.getElementById('answersReview');
+            container.innerHTML = '';
+            
+            // Count correct, incorrect, and skipped
+            let correctCount = 0;
+            let incorrectCount = 0;
+            let skippedCount = 0;
+            
+            quizData.forEach(question => {
+                const userAnswer = quizState.answers[question.id];
+                const isCorrect = userAnswer === question.correctAnswer;
+                const isSkipped = userAnswer === undefined;
+                const isMarked = quizState.markedForReview.includes(question.id);
+                
+                if (isCorrect) correctCount++;
+                else if (!isSkipped) incorrectCount++;
+                if (isSkipped) skippedCount++;
+                
+                const reviewItem = document.createElement('div');
+                reviewItem.className = `p-4 rounded-lg ${isSkipped ? 'review-skipped' : isCorrect ? 'review-correct' : 'review-incorrect'}`;
+                
+                let statusBadge = '';
+                if (isSkipped) {
+                    statusBadge = '<span class="badge-warning px-2 py-1 rounded-full text-xs font-semibold">Skipped</span>';
+                } else if (isCorrect) {
+                    statusBadge = '<span class="badge-success px-2 py-1 rounded-full text-xs font-semibold">Correct</span>';
+                } else {
+                    statusBadge = '<span class="badge-danger px-2 py-1 rounded-full text-xs font-semibold">Incorrect</span>';
+                }
+                
+                if (isMarked) {
+                    statusBadge += ' <span class="badge-secondary px-2 py-1 rounded-full text-xs font-semibold">Marked</span>';
+                }
+                
+                let userAnswerText = 'Not answered';
+                if (userAnswer !== undefined) {
+                    userAnswerText = question.options[userAnswer];
+                }
+                
+                const correctAnswerText = question.options[question.correctAnswer];
+                
+                reviewItem.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <h4 class="font-bold text-lg">Question ${question.id}: ${question.question}</h4>
+                        <div class="flex gap-2">
+                            ${statusBadge}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <p class="text-sm text-slate-400 mb-1">Your Answer:</p>
+                        <p class="${isCorrect ? 'text-success' : isSkipped ? 'text-warning' : 'text-danger'}">${userAnswerText}</p>
+                    </div>
+                    ${!isCorrect ? `
+                    <div class="mb-3">
+                        <p class="text-sm text-slate-400 mb-1">Correct Answer:</p>
+                        <p class="text-success">${correctAnswerText}</p>
+                    </div>
+                    ` : ''}
+                    <div>
+                        <p class="text-sm text-slate-400 mb-1">Explanation:</p>
+                        <p class="text-slate-300">${question.explanation}</p>
+                    </div>
+                `;
+                
+                container.appendChild(reviewItem);
+            });
+            
+            // Update review counts
+            document.getElementById('reviewCorrectCount').textContent = correctCount;
+            document.getElementById('reviewIncorrectCount').textContent = incorrectCount;
+            document.getElementById('reviewSkippedCount').textContent = skippedCount;
+            document.getElementById('reviewMarkedCount').textContent = quizState.markedForReview.length;
+        }
+
+        function getPerformanceColor(percentage) {
+            if (percentage >= 80) return '#10b981'; // Success
+            if (percentage >= 60) return '#3b82f6'; // Primary
+            if (percentage >= 40) return '#f59e0b'; // Warning
+            return '#ef4444'; // Danger
+        }
+
+        function updateLeaderboard(scorePercentage, correctAnswers, timeSpent) {
+            // In a real app, this would be stored in a database
+            // For demo purposes, we'll use localStorage
+            const leaderboard = JSON.parse(localStorage.getItem('htmlStructureQuizLeaderboard') || '[]');
+            
+            // Add current result
+            leaderboard.push({
+                name: quizState.userName,
+                score: scorePercentage,
+                correct: correctAnswers,
+                time: timeSpent,
+                date: new Date().toISOString()
+            });
+            
+            // Sort by score (descending) and time (ascending)
+            leaderboard.sort((a, b) => {
+                if (a.score !== b.score) return b.score - a.score;
+                return a.time.localeCompare(b.time);
+            });
+            
+            // Keep only top 10
+            const top10 = leaderboard.slice(0, 10);
+            localStorage.setItem('htmlStructureQuizLeaderboard', JSON.stringify(top10));
+            
+            // Update leaderboard display
+            updateLeaderboardDisplay(top10);
+            
+            // Find user's rank
+            const userRank = leaderboard.findIndex(entry => 
+                entry.name === quizState.userName && 
+                entry.score === scorePercentage && 
+                entry.correct === correctAnswers && 
+                entry.time === timeSpent
+            ) + 1;
+            
+            document.getElementById('userRank').textContent = userRank > 0 ? userRank : '-';
+        }
+
+        function updateLeaderboardDisplay(leaderboard) {
+            const container = document.getElementById('resultsLeaderboardList');
+            container.innerHTML = '';
+            
+            if (leaderboard.length === 0) {
+                container.innerHTML = '<p class="text-center text-slate-400 py-8">No leaderboard entries yet. Complete the quiz to appear here!</p>';
+                return;
+            }
+            
+            leaderboard.forEach((entry, index) => {
+                const item = document.createElement('div');
+                item.className = 'leaderboard-item p-4 bg-slate-800 rounded-lg flex items-center';
+                
+                let rankClass = 'bg-slate-600';
+                if (index === 0) rankClass = 'bg-warning';
+                else if (index === 1) rankClass = 'bg-slate-500';
+                else if (index === 2) rankClass = 'bg-amber-700';
+                
+                item.innerHTML = `
+                    <div class="w-10 h-10 rounded-full ${rankClass} flex items-center justify-center text-white font-bold mr-4">${index + 1}</div>
+                    <div class="flex-1">
+                        <h3 class="font-bold">${entry.name}</h3>
+                        <p class="text-slate-400 text-sm">${new Date(entry.date).toLocaleDateString()}</p>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-xl font-bold ${index === 0 ? 'text-warning' : index === 1 ? 'text-primary' : index === 2 ? 'text-secondary' : 'text-slate-300'}">${entry.score}%</div>
+                        <div class="text-slate-400 text-sm">${entry.correct}/40 correct</div>
+                    </div>
+                `;
+                
+                container.appendChild(item);
+            });
+        }
+
+        function resetQuiz() {
+            // Reset quiz state
+            quizState.answers = {};
+            quizState.currentQuestion = 1;
+            quizState.streak = 0;
+            quizState.markedForReview = [];
+            quizState.quizStarted = false;
+            quizState.submitted = false;
+            quizState.practiceMode = true;
+            document.getElementById('practiceMode').checked = true;
+            quizState.timeRemaining = 25 * 60;
+            
+            // Reset UI
+            document.getElementById('resultsPanel').classList.add('hidden');
+            document.getElementById('header').classList.remove('hidden');
+            document.getElementById('quizApp').classList.add('hidden');
+            
+            // Reset progress
+            document.getElementById('progressBar').style.width = '0%';
+            document.getElementById('progressText').textContent = '0/40';
+            document.getElementById('progressPercentage').textContent = '0%';
+            document.getElementById('correctCount').textContent = '0';
+            document.getElementById('streakCounter').textContent = '0';
+            document.getElementById('streakCounter').classList.remove('pulse-animation');
+            document.getElementById('timer').textContent = '25:00';
+            document.getElementById('timer').classList.remove('timer-warning', 'text-danger');
+            
+            // Reset progress ring
+            document.querySelector('.progress-ring-circle').style.strokeDashoffset = '251.2';
+            
+            // Reset question navigation
+            document.querySelectorAll('.question-number').forEach(button => {
+                button.classList.remove('active', 'answered', 'bg-success', 'bg-danger', 'bg-warning', 'bg-primary', 'bg-slate-700', 'answered-neutral');
+                button.classList.add('bg-slate-700');
+            });
+            
+            // Reset mark for review button
+            document.getElementById('markForReview').innerHTML = '<i class="fas fa-flag mr-2"></i> Mark for Review';
+            document.getElementById('markForReview').classList.remove('bg-warning', 'text-dark');
+            document.getElementById('markForReview').classList.add('border-warning', 'text-warning');
+            
+            // Load first question
+            loadQuestion(1);
+            updateNavigationButtons();
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function shareResults() {
+            const score = document.getElementById('scorePercentage').textContent;
+            const correct = document.getElementById('correctAnswers').textContent;
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'HTML Structure & Multimedia Quiz Results',
+                    text: `I scored ${score} (${correct} correct) on the HTML Structure & Multimedia Quiz! Can you beat my score?`,
+                    url: window.location.href
+                });
+            } else {
+                // Fallback for browsers that don't support Web Share API
+                const text = `I scored ${score} (${correct} correct) on the HTML Structure & Multimedia Quiz! Can you beat my score? ${window.location.href}`;
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Results copied to clipboard!');
+                });
+            }
+        }
+
+        function downloadCertificate() {
+            alert('Certificate download feature would be implemented here! In a real application, this would generate a PDF certificate.');
+        }
+
+        function createParticles() {
+            // Create floating particles in the background
+            for (let i = 0; i < 50; i++) {
+                createParticle();
+            }
+        }
+
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.classList.add('particle');
+            
+            // Random position
+            const x = Math.random() * window.innerWidth;
+            const y = Math.random() * window.innerHeight;
+            
+            // Random size
+            const size = Math.random() * 3 + 1;
+            
+            // Random color
+            const colors = ['#2563eb', '#7c3aed', '#10b981', '#f59e0b'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            particle.style.left = `${x}px`;
+            particle.style.top = `${y}px`;
+            particle.style.width = `${size}px`;
+            particle.style.height = `${size}px`;
+            particle.style.background = color;
+            particle.style.opacity = Math.random() * 0.5 + 0.1;
+            
+            // Random animation
+            const duration = Math.random() * 20 + 10;
+            particle.style.animation = `float ${duration}s ease-in-out infinite`;
+            
+            document.body.appendChild(particle);
+        }
+
+        function createAnswerParticles(element) {
+            const rect = element.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Random position around the element
+                    const angle = Math.random() * Math.PI * 2;
+                    const distance = Math.random() * 50 + 20;
+                    const x = centerX + Math.cos(angle) * distance;
+                    const y = centerY + Math.sin(angle) * distance;
+                    
+                    // Random color
+                    const colors = ['#2563eb', '#7c3aed', '#10b981', '#f59e0b', '#ef4444'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    confetti.style.left = `${x}px`;
+                    confetti.style.top = `${y}px`;
+                    confetti.style.background = color;
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    
+                    // Random size
+                    const size = Math.random() * 10 + 5;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    // Random animation
+                    const duration = Math.random() * 1 + 0.5;
+                    const delay = Math.random() * 0.5;
+                    confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, (duration + delay) * 1000);
+                }, i * 100);
+            }
+        }
+
+        function createCelebrationEffect() {
+            // Create confetti celebration
+            for (let i = 0; i < 150; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Random position at top of screen
+                    const x = Math.random() * window.innerWidth;
+                    
+                    // Random color
+                    const colors = ['#2563eb', '#7c3aed', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#06b6d4'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    confetti.style.left = `${x}px`;
+                    confetti.style.top = `-10px`;
+                    confetti.style.background = color;
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    
+                    // Random size
+                    const size = Math.random() * 12 + 3;
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    
+                    // Random animation
+                    const duration = Math.random() * 3 + 2;
+                    const delay = Math.random() * 1;
+                    confetti.style.animation = `confetti-fall ${duration}s ease-in ${delay}s forwards`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, (duration + delay) * 1000);
+                }, i * 50);
+            }
+        }
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning Platform | Unlock Phase 2</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .glow-text {
+            text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+        }
+        
+        .keypad-btn {
+            @apply py-4 bg-gray-700 hover:bg-gray-600 rounded-xl text-white font-semibold text-lg transition-colors active:scale-95;
+        }
+        
+        /* Animation for success modal */
+        @keyframes unlockSuccess {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            70% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+        
+        #successModal.show {
+            display: flex;
+        }
+        
+        #successModal.show > div {
+            animation: unlockSuccess 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        
+        /* Shimmer effect for unlock button */
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+        
+        #unlockPhaseBtn {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        #unlockPhaseBtn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        #unlockPhaseBtn:hover::after {
+            left: 100%;
+        }
+        
+        /* Module progress bars */
+        .progress-bar {
+            height: 8px;
+            border-radius: 4px;
+            background-color: #374151;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease-in-out;
+        }
+        
+        /* Shake animation for error */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .shake {
+            animation: shake 0.5s;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-900 to-gray-800 text-white min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4 glow-text">Web Development Learning Path</h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto">Master modern web technologies step by step</p>
+        </header>
+        
+        <!-- Progress Overview -->
+        <div class="bg-gray-800/50 rounded-2xl p-6 mb-8 max-w-4xl mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">Your Progress</h2>
+                    <p class="text-gray-400">You've completed 5 modules in Phase 1</p>
+                </div>
+                <div class="mt-4 md:mt-0">
+                    <div class="flex items-center bg-gradient-to-r from-green-500 to-emerald-600 px-4 py-2 rounded-full text-white font-bold">
+                        <i class="fas fa-trophy mr-2"></i>
+                        <span>82% Overall Progress</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Modules Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-12">
+            <!-- Module 1 -->
+            <div class="bg-gradient-to-br from-blue-900/50 to-blue-800/30 border border-blue-700/30 rounded-2xl p-6 transition-transform hover:scale-105">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold">Module 1: HTML Fundamentals</h3>
+                    <span class="bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-full">95%</span>
+                </div>
+                <p class="text-gray-400 mb-4">Learn the building blocks of the web</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill bg-blue-500" style="width: 95%"></div>
+                </div>
+                <button class="w-full py-2 bg-blue-600 hover:bg-blue-700 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-play mr-2"></i>Continue
+                </button>
+            </div>
+            
+            <!-- Module 2 -->
+            <div class="bg-gradient-to-br from-purple-900/50 to-purple-800/30 border border-purple-700/30 rounded-2xl p-6 transition-transform hover:scale-105">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold">Module 2: HTML Structure</h3>
+                    <span class="bg-purple-500 text-white text-xs font-bold px-2 py-1 rounded-full">90%</span>
+                </div>
+                <p class="text-gray-400 mb-4">Master semantic HTML5 and multimedia</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill bg-purple-500" style="width: 90%"></div>
+                </div>
+                <button class="w-full py-2 bg-purple-600 hover:bg-purple-700 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-play mr-2"></i>Continue
+                </button>
+            </div>
+            
+            <!-- Module 3 -->
+            <div class="bg-gradient-to-br from-green-900/50 to-green-800/30 border border-green-700/30 rounded-2xl p-6 transition-transform hover:scale-105">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold">Module 3: CSS Fundamentals</h3>
+                    <span class="bg-green-500 text-white text-xs font-bold px-2 py-1 rounded-full">85%</span>
+                </div>
+                <p class="text-gray-400 mb-4">Style your web pages with modern CSS</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill bg-green-500" style="width: 85%"></div>
+                </div>
+                <button class="w-full py-2 bg-green-600 hover:bg-green-700 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-play mr-2"></i>Continue
+                </button>
+            </div>
+            
+            <!-- Module 4 -->
+            <div class="bg-gradient-to-br from-yellow-900/50 to-yellow-800/30 border border-yellow-700/30 rounded-2xl p-6 transition-transform hover:scale-105">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold">Module 4: JavaScript Basics</h3>
+                    <span class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded-full">75%</span>
+                </div>
+                <p class="text-gray-400 mb-4">Variables, data types, operators, and functions</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill bg-yellow-500" style="width: 75%"></div>
+                </div>
+                <button class="w-full py-2 bg-yellow-600 hover:bg-yellow-700 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-play mr-2"></i>Continue
+                </button>
+            </div>
+            
+            <!-- Module 5 -->
+            <div class="bg-gradient-to-br from-red-900/50 to-red-800/30 border border-red-700/30 rounded-2xl p-6 transition-transform hover:scale-105">
+                <div class="flex justify-between items-start mb-4">
+                    <h3 class="text-xl font-bold">Module 5: JavaScript Advanced</h3>
+                    <span class="bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-full">65%</span>
+                </div>
+                <p class="text-gray-400 mb-4">Objects, DOM, Async & Modern Features</p>
+                <div class="progress-bar mb-4">
+                    <div class="progress-fill bg-red-500" style="width: 65%"></div>
+                </div>
+                <button class="w-full py-2 bg-red-600 hover:bg-red-700 rounded-lg font-semibold transition-colors">
+                    <i class="fas fa-play mr-2"></i>Continue
+                </button>
+            </div>
+        </div>
+        
+        <!-- Phase Unlock Section -->
+        <section class="text-center py-12 relative overflow-hidden">
+            <!-- Background Elements -->
+            <div class="absolute top-0 left-0 w-full h-full z-0 opacity-10">
+                <div class="absolute top-10 left-10 w-20 h-20 bg-blue-500 rounded-full blur-xl animate-pulse"></div>
+                <div class="absolute bottom-20 right-20 w-32 h-32 bg-purple-500 rounded-full blur-xl animate-pulse" style="animation-delay: 1s"></div>
+            </div>
+            
+            <div class="max-w-4xl mx-auto relative z-10">
+                <!-- Progress Badge -->
+                <div class="inline-flex items-center justify-center mb-6 px-6 py-3 bg-gradient-to-r from-green-500 to-emerald-600 rounded-full text-white font-bold text-lg shadow-lg">
+                    <i class="fas fa-check-circle mr-3 text-xl"></i>
+                    Phase 1 Complete - 5/5 Modules
+                </div>
+                
+                <h2 class="text-3xl md:text-4xl font-bold mb-4 glow-text">Phase 1 Complete!</h2>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto mb-8">
+                    You've mastered JavaScript fundamentals. Ready to unlock the next level?
+                </p>
+                
+                <!-- Locked Phase Card -->
+                <div class="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-yellow-500/30 rounded-2xl p-8 max-w-2xl mx-auto mb-8 relative overflow-hidden">
+                    <!-- Shine Effect -->
+                    <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-yellow-400 to-transparent animate-pulse"></div>
+                    
+                    <!-- Lock Icon -->
+                    <div class="text-5xl text-yellow-400 mb-6 animate-bounce" style="animation-duration: 2s">
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    
+                    <h3 class="text-2xl font-bold text-white mb-2">Phase 2: Modern JavaScript</h3>
+                    <p class="text-gray-400 mb-6">Advanced concepts, frameworks, and real-world applications</p>
+                    
+                    <!-- Requirements -->
+                    <div class="bg-gray-800/50 rounded-xl p-4 mb-6">
+                        <h4 class="font-semibold text-white mb-3 flex items-center justify-center">
+                            <i class="fas fa-tasks mr-2 text-blue-400"></i>
+                            Unlock Requirements
+                        </h4>
+                        <div class="flex items-center justify-center space-x-4 text-sm">
+                            <div class="flex items-center text-green-400">
+                                <i class="fas fa-check-circle mr-1"></i>
+                                <span>5/5 Modules</span>
+                            </div>
+                            <div class="flex items-center text-yellow-400">
+                                <i class="fas fa-key mr-1"></i>
+                                <span>Security PIN</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Unlock Button -->
+                    <button id="unlockPhaseBtn" class="w-full py-4 bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-600 hover:to-amber-700 rounded-xl font-bold text-white text-lg transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center">
+                        <i class="fas fa-key mr-3"></i>
+                        Click to Unlock Phase 2
+                        <i class="fas fa-arrow-right ml-3 transition-transform duration-300 group-hover:translate-x-1"></i>
+                    </button>
+                </div>
+                
+                <!-- Hint -->
+                <div class="text-gray-500 text-sm flex items-center justify-center">
+                    <i class="fas fa-lightbulb mr-2 text-yellow-400"></i>
+                    <span>Use the security PIN provided by your instructor</span>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- PIN Modal -->
+    <div id="pinModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 hidden transition-opacity duration-300">
+        <div class="bg-gradient-to-br from-gray-800 to-gray-900 border-2 border-blue-500/30 rounded-2xl p-8 max-w-md w-full mx-4 transform transition-all duration-300 scale-95">
+            <!-- Modal Header -->
+            <div class="text-center mb-6">
+                <div class="text-4xl text-blue-400 mb-4">
+                    <i class="fas fa-lock-open"></i>
+                </div>
+                <h3 class="text-2xl font-bold text-white mb-2">Unlock Phase 2</h3>
+                <p class="text-gray-400">Enter security PIN to continue</p>
+            </div>
+            
+            <!-- PIN Input -->
+            <div class="mb-6">
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="pinInput" 
+                        maxlength="4"
+                        class="w-full px-4 py-4 bg-gray-700 border-2 border-blue-500/50 rounded-xl text-white text-center text-2xl font-mono tracking-widest focus:outline-none focus:border-blue-400 transition-colors"
+                        placeholder="____"
+                        autocomplete="off"
+                    >
+                    <div class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 cursor-pointer" id="togglePinVisibility">
+                        <i class="fas fa-eye"></i>
+                    </div>
+                </div>
+                <div class="text-sm text-gray-500 mt-2 text-center">
+                    <i class="fas fa-info-circle mr-1"></i>
+                    Enter 4-digit PIN (6221)
+                </div>
+            </div>
+            
+            <!-- Keypad -->
+            <div class="grid grid-cols-3 gap-3 mb-6">
+                <button class="keypad-btn" data-number="1">1</button>
+                <button class="keypad-btn" data-number="2">2</button>
+                <button class="keypad-btn" data-number="3">3</button>
+                <button class="keypad-btn" data-number="4">4</button>
+                <button class="keypad-btn" data-number="5">5</button>
+                <button class="keypad-btn" data-number="6">6</button>
+                <button class="keypad-btn" data-number="7">7</button>
+                <button class="keypad-btn" data-number="8">8</button>
+                <button class="keypad-btn" data-number="9">9</button>
+                <button class="keypad-btn bg-gray-600 hover:bg-gray-500" id="clearPin">
+                    <i class="fas fa-backspace"></i>
+                </button>
+                <button class="keypad-btn" data-number="0">0</button>
+                <button class="keypad-btn bg-green-600 hover:bg-green-500" id="submitPin">
+                    <i class="fas fa-check"></i>
+                </button>
+            </div>
+            
+            <!-- Actions -->
+            <div class="flex space-x-3">
+                <button id="cancelPin" class="flex-1 py-3 bg-gray-700 hover:bg-gray-600 rounded-xl text-white font-semibold transition-colors">
+                    Cancel
+                </button>
+                <button id="verifyPin" class="flex-1 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 rounded-xl text-white font-semibold transition-colors">
+                    Verify PIN
+                </button>
+            </div>
+            
+            <!-- Error Message -->
+            <div id="pinError" class="mt-4 p-3 bg-red-500/20 border border-red-500/50 rounded-xl text-red-400 text-sm hidden">
+                <i class="fas fa-exclamation-triangle mr-2"></i>
+                <span>Incorrect PIN. Please try again.</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 max-w-md w-full mx-4 text-center transform transition-all duration-500 scale-0">
+            <div class="text-6xl text-white mb-4 animate-bounce">
+                <i class="fas fa-unlock"></i>
+            </div>
+            <h3 class="text-3xl font-bold text-white mb-4">Access Granted!</h3>
+            <p class="text-white/90 mb-6">Phase 2: Modern JavaScript unlocked successfully!</p>
+            <a href="./Unit5.HTML" class="inline-flex items-center justify-center w-full py-4 bg-white text-green-600 rounded-xl font-bold text-lg hover:bg-gray-100 transition-colors shadow-lg">
+                <i class="fas fa-rocket mr-3"></i>
+                Launch Phase 2
+                <i class="fas fa-arrow-right ml-3"></i>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const unlockBtn = document.getElementById('unlockPhaseBtn');
+            const pinModal = document.getElementById('pinModal');
+            const successModal = document.getElementById('successModal');
+            const pinInput = document.getElementById('pinInput');
+            const toggleVisibility = document.getElementById('togglePinVisibility');
+            const clearPin = document.getElementById('clearPin');
+            const submitPin = document.getElementById('submitPin');
+            const verifyPin = document.getElementById('verifyPin');
+            const cancelPin = document.getElementById('cancelPin');
+            const pinError = document.getElementById('pinError');
+            const keypadBtns = document.querySelectorAll('.keypad-btn');
+            
+            const CORRECT_PIN = '6221';
+            let isPinVisible = false;
+            
+            // Show PIN modal
+            unlockBtn.addEventListener('click', function() {
+                pinModal.classList.remove('hidden');
+                setTimeout(() => {
+                    pinModal.classList.add('opacity-100');
+                    pinModal.querySelector('div').classList.remove('scale-95');
+                    pinModal.querySelector('div').classList.add('scale-100');
+                }, 10);
+                pinInput.focus();
+            });
+            
+            // Toggle PIN visibility
+            toggleVisibility.addEventListener('click', function() {
+                isPinVisible = !isPinVisible;
+                pinInput.type = isPinVisible ? 'text' : 'password';
+                toggleVisibility.innerHTML = isPinVisible ? 
+                    '<i class="fas fa-eye-slash"></i>' : 
+                    '<i class="fas fa-eye"></i>';
+            });
+            
+            // Keypad functionality
+            keypadBtns.forEach(btn => {
+                if (btn.dataset.number) {
+                    btn.addEventListener('click', function() {
+                        if (pinInput.value.length < 4) {
+                            pinInput.value += btn.dataset.number;
+                            // Add haptic feedback simulation
+                            btn.style.transform = 'scale(0.95)';
+                            setTimeout(() => {
+                                btn.style.transform = 'scale(1)';
+                            }, 100);
+                        }
+                    });
+                }
+            });
+            
+            // Clear PIN
+            clearPin.addEventListener('click', function() {
+                pinInput.value = '';
+                pinError.classList.add('hidden');
+            });
+            
+            // Submit PIN (Enter key or button)
+            function submitPinHandler() {
+                if (pinInput.value === CORRECT_PIN) {
+                    // Success
+                    pinModal.classList.add('hidden');
+                    successModal.classList.remove('hidden');
+                    successModal.classList.add('show');
+                    
+                    // Add celebration effect
+                    const confetti = document.createElement('div');
+                    confetti.innerHTML = `
+                        <div class="fixed inset-0 pointer-events-none z-40">
+                            ${Array.from({length: 50}).map(() => 
+                                `<div class="absolute w-2 h-2 rounded-full" style="
+                                    top: ${Math.random() * 100}%;
+                                    left: ${Math.random() * 100}%;
+                                    background: hsl(${Math.random() * 360}, 100%, 50%);
+                                    animation: confettiFall ${1 + Math.random() * 2}s linear forwards;
+                                "></div>`
+                            ).join('')}
+                        </div>
+                        <style>
+                            @keyframes confettiFall {
+                                0% { transform: translateY(-100vh) rotate(0deg); opacity: 1; }
+                                100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+                            }
+                        </style>
+                    `;
+                    document.body.appendChild(confetti);
+                    
+                    // Remove confetti after animation
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 2000);
+                    
+                } else {
+                    // Error
+                    pinError.classList.remove('hidden');
+                    pinInput.value = '';
+                    // Shake animation for error
+                    pinInput.classList.add('border-red-500');
+                    pinInput.classList.add('shake');
+                    setTimeout(() => {
+                        pinInput.classList.remove('border-red-500');
+                        pinInput.classList.remove('shake');
+                    }, 500);
+                }
+            }
+            
+            submitPin.addEventListener('click', submitPinHandler);
+            verifyPin.addEventListener('click', submitPinHandler);
+            
+            // Enter key support
+            pinInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    submitPinHandler();
+                }
+            });
+            
+            // Cancel PIN
+            cancelPin.addEventListener('click', function() {
+                pinModal.classList.add('hidden');
+                pinInput.value = '';
+                pinError.classList.add('hidden');
+            });
+            
+            // Close modal when clicking outside
+            pinModal.addEventListener('click', function(e) {
+                if (e.target === pinModal) {
+                    pinModal.classList.add('hidden');
+                    pinInput.value = '';
+                    pinError.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
